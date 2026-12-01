@@ -1,0 +1,61 @@
+id,event_id,record_day,as_of_day,country,measure,value,source,quote
+IR-D1,EVT-0094,15,15,Iran,deaths_total,1444.0,Iran Health Ministry,"1,444 killed and 18,551 injured"
+IR-D2,EVT-0287,29,18,Iran,deaths_total,3114.0,HRANA,"HRANA documented 3,114 deaths by March 17"
+IR-D3,EVT-0157,20,18,Iran,deaths_total,5300.0,Hengaw,"5,300 killed in the first 18 days"
+IR-D4,EVT-0390,39,39,Iran,deaths_total,2076.0,Iran Health Ministry,"Health Ministry's 2,076"
+IR-D5,EVT-0455,45,39,Iran,deaths_total,3636.0,HRANA,"HRANA (U.S.-based NGO) Apr 7: 3,636 total"
+IR-D6,EVT-0455,45,40,Iran,deaths_total,7650.0,Hengaw,"Hengaw (Norway-based) Apr 8: 7,650 total"
+IR-D7,EVT-0521,53,52,Iran,deaths_total,3375.0,Iran Legal Medicine Organization,"publishing updated April 20 figures, reported at least 3,375 killed"
+IR-D8,EVT-0287,29,29,Iran,deaths_total,1750.0,Iran deputy UN representative,"1,750 (Iran deputy UN rep)"
+IR-D9,EVT-0390,39,39,Iran,deaths_total,3540.0,HRANA,"HRANA: 3,540-3,546 killed"
+IR-D10,EVT-0455,45,45,Iran,deaths_total,2000.0,Iran Health Ministry,"Iran Health Ministry (official): ~2,000+ killed"
+IR-D11,EVT-0531,54,54,Iran,deaths_total,3375.0,Iran Health Ministry,"Iran's MoH via the Al Jazeera tracker cited 3,375 killed"
+IR-C1,EVT-0043,7,7,Iran,deaths_civilian,400.0,Iranian Red Crescent / state media,over 400 civilian deaths from US and Israeli strikes in the first week
+IR-C2,EVT-0080,13,13,Iran,deaths_civilian,800.0,Iranian authorities,Iranian authorities report over 800 civilian deaths
+IR-C3,EVT-0287,29,18,Iran,deaths_civilian,1354.0,HRANA,"3,114 deaths by March 17 (1,354 civilians"
+IR-C4,EVT-0157,20,18,Iran,deaths_civilian,511.0,Hengaw,511 civilians (9.6%)
+IR-C5,EVT-0455,45,39,Iran,deaths_civilian,1701.0,HRANA,"3,636 total (1,701 civilians"
+IR-C6,EVT-0455,45,40,Iran,deaths_civilian,1030.0,Hengaw,"7,650 total (1,030 civilians"
+IR-C7,EVT-0128,18,1,Iran,deaths_single_incident,168.0,Amnesty International,Revised death toll to 168-170 schoolgirls killed
+IR-H1,EVT-0094,15,15,Iran,hospitals_damaged,31.0,Iran Health Ministry / Red Crescent reporting,"31 major hospitals damaged, 12 rendered inactive"
+IR-H2,EVT-0094,15,15,Iran,attacks_on_health_care,13.0,WHO,WHO has verified 13 attacks on healthcare infrastructure in Iran
+IR-H10,EVT-0077,13,13,Iran,facility_attack,12.0,Iranian state television (disputed by the Pentagon),"claiming a US airstrike struck the facility, killing 12 patients and staff"
+IR-H3,EVT-0273,28,28,Iran,hospitals_damaged,25.0,ICRC,"25 hospitals damaged in Iran, 9 out of service"
+IR-H4,EVT-0287,29,29,Iran,hospitals_out_of_service,6.0,WHO,"WHO reports 13+ hospitals/health facilities attacked, 6 evacuated"
+IR-H5,EVT-0455,45,35,Iran,facilities_damaged,334.0,OCHA,334 health/emergency centers as of April 3
+IR-H6,EVT-0390,39,39,Iran,facilities_damaged,307.0,Iranian Red Crescent,Iranian Red Crescent reports 307 health/medical/emergency facilities damaged
+IR-H7,EVT-0390,39,39,Iran,attacks_on_health_care,20.0,WHO,WHO has verified 20+ attacks on healthcare in Iran resulting in at least 9 deaths
+IR-H8,EVT-3304,170,170,Iran,facilities_damaged,309.0,Iranian Red Crescent,309 health facilities + 42 ambulances damaged (IRCS); 7 Iranian hospitals evacuated
+IR-H9,EVT-0455,45,45,Iran,attacks_on_health_care,23.0,WHO,WHO verified 23 attacks on healthcare in Iran
+WP-1,EVT-0060,11,11,Iran,water_power,,ICRC,"30-40% of national grid offline in western Iran), water treatment disruption in Ahvaz and Kermanshah"
+WP-2,EVT-0060,11,11,Iran,water_power,,ICRC,Hospitals are operating on backup generators
+WP-3,EVT-3311,170,140,Iran,water_power,10000.0,Not attributed in the record,"Bonji (Jask) desalination plant intake station destroyed July 17; ~10,000 people across 20 villages lost drinking water"
+WP-4,EVT-1019,140,140,Kuwait,water_power,,Not attributed in the record,Kuwait relies on desalination for roughly 90 percent of its drinking water
+WP-5,EVT-3304,170,170,Iran,water_power,,Iran energy minister,partial power blackouts confirmed in Tehran and Karaj by Iran's energy minister
+WP-6,EVT-3306,170,170,Iran,water_power,,Not attributed in the record,Civilian blackouts reported in multiple provinces
+AC-1,EVT-0457,45,45,Region,access,,WHO,WHO's Dubai logistics hub — the global health emergency hub — is on hold
+AC-2,EVT-0548,55,55,Iran,access,,Iranian Red Crescent (unverified claim),was carrying 'lifesaving medical supplies'
+LB-D1,EVT-0102,16,16,Lebanon,deaths_total,826.0,Lebanese Health Ministry,has reached 826+ killed
+LB-D2,EVT-0521,53,52,Lebanon,deaths_total,2387.0,Lebanese Health Ministry,"Lebanon MoPH Apr 20 revised its own cumulative toll upward to 2,387 killed"
+LB-D3,EVT-0638,63,63,Lebanon,deaths_total,2618.0,Lebanese Health Ministry,"Lebanese MoPH cumulative since Mar 2: 2,618 killed"
+LB-D4,EVT-0648,64,64,Lebanon,deaths_total,2659.0,Lebanese Health Ministry,"2,659 killed (+41 in 24h)"
+LB-D5,EVT-0660,66,66,Lebanon,deaths_total,2696.0,Lebanese Health Ministry,"2,696 killed, 8,264 wounded"
+LB-D6,EVT-0680,69,69,Lebanon,deaths_total,2727.0,Lebanese Health Ministry,"2,727 killed / 8,438 wounded"
+LB-D7,EVT-0723,73,73,Lebanon,deaths_total,2869.0,Lebanese Health Ministry,"refreshed cumulative toll to 2,869 killed since March 2"
+LB-D8,EVT-0795,80,80,Lebanon,deaths_total,3020.0,Lebanese Health Ministry,"3,020 people have been killed in Israeli strikes since fighting began March 2"
+LB-D9,EVT-0870,87,87,Lebanon,deaths_total,3185.0,Lebanese Health Ministry,"cumulative since March 2: 3,185 killed"
+LB-D10,EVT-0902,93,93,Lebanon,deaths_total,3412.0,Lebanese Health Ministry,"cumulative tally of 3,412 killed"
+LB-D11,EVT-0911,95,95,Lebanon,deaths_total,3433.0,Lebanese Health Ministry,"recorded a cumulative 3,433 killed"
+LB-D12,EVT-0498,50,49,Lebanon,deaths_total,2294.0,Lebanese Health Ministry,"Lebanon MoPH cumulative Apr 17: 2,294 killed"
+LB-D13,EVT-0506,51,51,Lebanon,deaths_total,2020.0,Lebanese Health Ministry,"2,020-2,196+ (Lebanese MoPH mid-April)"
+LB-D14,EVT-0531,54,54,Lebanon,deaths_total,2454.0,Lebanese disaster management unit,"raised the cumulative toll to 2,454 killed"
+LB-D15,EVT-0667,67,67,Lebanon,deaths_total,2700.0,Lebanese Health Ministry,"cumulative casualties have exceeded 2,700 killed"
+LB-D16,EVT-0909,94,94,Lebanon,deaths_total,3355.0,Lebanese Health Ministry,"The Lebanese Health Ministry's June 1 cumulative was reported at 3,355 killed"
+LB-H5,EVT-0498,50,49,Lebanon,health_workers_killed,100.0,Lebanese Health Ministry,100+ paramedics/health workers dead
+LB-H6,EVT-0506,51,51,Lebanon,health_workers_killed,1.0,Lebanese authorities,"including a Lebanese Red Cross paramedic, according to Lebanese authorities"
+LB-H7,EVT-0909,94,94,Lebanon,attacks_on_health_care,,UN,"An Israeli strike hit near a hospital in Tyre on June 1. The UN said it was 'deeply alarmed,'"
+LB-H1,EVT-0680,69,69,Lebanon,attacks_on_health_care,152.0,WHO,152 attacks on healthcare verified in Lebanon resulting in 103 deaths
+LB-H2,EVT-0680,69,69,Lebanon,hospitals_out_of_service,3.0,WHO,3 hospitals + 41 primary health centers closed; 16 hospitals damaged
+LB-H8,EVT-0633,62,62,Lebanon,health_workers_killed,3.0,"News reports (Reuters, CNN, NNA, Al Jazeera)","including 2 Lebanese army soldiers, 3 paramedics"
+LB-H3,EVT-0723,73,73,Lebanon,health_workers_killed,103.0,UN,UN reports ≥103 medical workers killed cumulative
+LB-H4,EVT-0902,93,93,Lebanon,health_workers_killed,127.0,Lebanese Health Ministry,127 healthcare workers killed

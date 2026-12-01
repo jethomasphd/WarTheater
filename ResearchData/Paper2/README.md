@@ -1,105 +1,104 @@
-# Paper 2 — The Direct Toll Is a Floor
+# Paper 2 — Killed Early, Left Damaged, Counted Short
 
-**Civilian-facing targeting, health-system degradation, and mortality in the first 170
-days of the 2026 US–Iran War.**
+**Deaths and health-system harm in the first 170 days of the 2026 US–Iran war.**
+Eugene Osei Mensah, BSN, RN, and Jacob E. Thomas, MA, PhD · IranWar.ai Research Agenda, Paper 2
 
-A complete, self-contained, fully reproducible public-health study built on the
-[IranWar.ai Event-Level Research Dataset](../) v1.2 (Days 1–170), executing paper seed
-**#4 (public health / indirect mortality)** of the dataset's research agenda. Designed for
-a graduate-level public-health first authorship: every analysis uses the standard
-behavioral-statistics toolkit (means comparison, correlation, regression, mediation,
-moderation), and every number in the manuscript regenerates from one command.
+> In the first 170 days of the war, most of the recorded killing happened in six
+> weeks. Those were the same six weeks in which Iran's health system was damaged.
+> The record that measures the war counts deaths on the day of a strike, so it
+> cannot see the deaths that follow from that damage. Every toll from this war is
+> a floor.
 
-> **Thesis.** Direct civilian mortality in this war was *regime-gated and front-loaded*
-> (80% of deaths in the first 24% of days; per-strike lethality fell 95% between the
-> initial campaign and the July resumption), and within days it was carried almost
-> entirely by the *civilian-facing slice of the target set* (b = 2.07 per civilian-facing
-> location, p < .001; military-facing tempo null; 68% of the tempo–mortality association
-> mediated by target-set widening). As benchmark facility damage accumulated (31 → 307 →
-> 309 facilities), the *marginal* strike–mortality slope steepened fivefold (interaction
-> p = .006) — consistent with resilience erosion. The documented toll is a **floor**: at
-> the literature-average 4:1 indirect:direct ratio it implies ~15,800–18,200 total deaths
-> in Iran and ~15,000–21,500 in Lebanon. Casualty sources diverged up to **3.8×** — and
-> the dashboard's own metric re-anchored by −63% in a day — yet the core result is stable
-> across data-confidence weighting variants: the counter-technology, extended from data
-> publication to data analysis.
+| | Finding | The evidence, in one line |
+|---|---|---|
+| 1 | **Killed early** | Days 1–40 were 23.5% of the period and held 79.6% of the 6,213 recorded deaths, including 98.7% of Iran's. Lebanon was the exception: 1,212 Lebanese deaths came after Day 40. |
+| 2 | **Left damaged** | Of the 309 damaged Iranian health facilities in the latest Iranian Red Crescent figure, 307 (99.4%) had been reported by Day 39. In Lebanon, the health ministry's count of health workers killed rose from more than 100 (Day 49) to 127 (Day 93). Water and supply harm continued into July. |
+| 3 | **Counted short** | 98.1% of Iranian deaths in the real-time record fall on the 40% of days with a recorded strike. For Iranian civilians, the record holds less than a third of HRANA's count. Lebanon's ministry total ran 24% above the record by Day 95. |
 
-## Reproduce everything (~1 minute)
+**Read the paper:** [`manuscript/paper2_manuscript.md`](manuscript/paper2_manuscript.md)
+(Word version: `manuscript/paper2_manuscript.docx`).
+**Journalists:** start with [`docs/PRESS_BRIEF.md`](docs/PRESS_BRIEF.md). It gives
+the numbers that are safe to quote and the wording to use.
+
+## Reproduce everything (one command, about 30 seconds)
 
 ```bash
 cd ResearchData/Paper2
-python3 -m pip install -r requirements.txt   # pandas, numpy, scipy, statsmodels, matplotlib
-bash run_all.sh                              # regenerates panel + register + all tables + all figures
+python3 -m pip install -r requirements.txt   # plus pandoc 3.x for the .docx
+bash run_all.sh
 ```
 
-The analysis is **pinned to the frozen** `../releases/v1.2/iranwar_event_dataset.csv`, so
-it reproduces identically regardless of later dataset releases. All bootstraps are seeded
-(`SEED=42`); there is no network or wall-clock dependence. Point it at a different dataset
-with `IRANWAR_DATASET=/path/to.csv bash run_all.sh`. Every curated constant (the register
-audit, benchmark anchors, toll claims, WASH rows) is verified against the dataset at run
-time by anchor-text assertion — upstream drift fails loudly.
+The pipeline reads the frozen release `../releases/v1.2/iranwar_event_dataset.csv`
+and refuses to run if its checksum differs. It rebuilds the data files, the 4 tables,
+the 3 figures and the manuscript itself. Every number in the paper is inserted
+from the analysis outputs, never typed by hand. There is no randomness and no
+network access, and two runs produce byte-identical files.
+
+## The data, in five decisions
+
+The dataset is the source of truth. It was compiled in real time, with deaths
+entered as they were released, some on the day and some later. The paper analyses
+that record as it stands and compares it with the later totals published by named
+institutions, which are also in the dataset. It never adjusts one to match the other.
+
+1. **Release:** frozen v1.2, Days 1–170 (28 Feb – 16 Aug 2026).
+2. **Deaths:** the 850 daily death records (5 groups × 170 days), used as recorded.
+   Iranian deaths = civilian + military.
+3. **Strike days:** days on which the coded strike file records a US or Israeli strike
+   location in Iran (68 days).
+4. **Phases:** Paper 1's four phases (Days 1–40, 41–129, 130–152, 153–170).
+5. **Death totals and the health-system record:** from the dataset's 65 humanitarian and
+   infrastructure-damage records, every death total attributed to a named institution
+   (33) and every report of harm to health care, water, power or medical supply (26),
+   copied verbatim. Each is checked against its event ID and quoted text on every run.
+
+Reasons for each decision are in [`docs/METHODS.md`](docs/METHODS.md).
 
 ## What's here
 
 ```
 Paper2/
-├── README.md                     # this file
-├── requirements.txt              # pinned dependencies
-├── run_all.sh                    # one-command reproduction
+├── README.md                    this file
+├── run_all.sh                   one-command rebuild
+├── requirements.txt             pinned Python dependencies
 ├── src/
-│   ├── util.py                   # pinning + health-event register (audited) + panel + style
-│   ├── 00_build_panel.py         # dataset -> data/panel_daily.csv + health_system_events.csv
-│   ├── 01_descriptives.py        # trajectories, burden, health-system timeline -> fig1-3, t01
-│   ├── 02_phase_comparison.py    # ANOVA family, pairwise, lethality -> fig4, t02
-│   ├── 03_regression.py          # correlations, OLS (HAC), negative binomial -> t03
-│   ├── 04_mediation.py           # bootstrapped indirect effects -> fig5, t04
-│   ├── 05_moderation.py          # interactions, simple slopes, J-N -> fig6, t05
-│   ├── 06_indirect_burden.py     # projection scenarios + WASH exposure -> fig7, t06
-│   └── 07_source_divergence.py   # political-facts + confidence sensitivity -> fig8, t07
+│   ├── common.py                constants, the 5 decisions, the one statistical tool, figure style
+│   ├── records.py               the 60 items copied from the dataset (event id + verbatim quote)
+│   ├── 00_build_data.py         dataset -> data/daily.csv, data/institutional_figures.csv
+│   ├── 01_finding1_timing.py    Finding 1 -> Table 1, Figure 1
+│   ├── 02_finding2_health_system.py   Finding 2 -> Table 2, Figure 2
+│   ├── 03_finding3_counted_short.py   Finding 3 -> Tables 3–4, Figure 3
+│   ├── 04_build_manuscript.py   numbers + tables + template -> manuscript (.md, .docx)
+│   ├── make_reference_docx.py   Word style sheet
+│   └── polish_docx.py           journal-style tables, page numbers, reproducible .docx
 ├── data/
-│   ├── panel_daily.csv           # generated daily panel (170 x 26)
-│   └── health_system_events.csv  # 82 screened rows, 21 counted insults, audit trail visible
+│   ├── daily.csv                170 days x 12 columns
+│   └── institutional_figures.csv  the same 60 items, verified
 ├── output/
-│   ├── figures/                  # fig1-fig8 (.png + .pdf)
-│   └── tables/                   # t01-t07 result tables (.csv)
+│   ├── tables/                  table1–table4 (.csv)
+│   ├── figures/                 fig1–fig3 (.png 300 dpi + vector .pdf)
+│   └── numbers/                 every number quoted in the paper, as exact strings (.json)
 ├── manuscript/
-│   ├── paper2_healthcare_collapse.md   # the paper
-│   ├── paper2_healthcare_collapse.docx # publication-ready Word manuscript
-│   └── references.bib
-└── docs/
-    ├── METHODS.md                # detailed methodology + every design decision
-    ├── CODEBOOK_panel.md         # panel + register variable definitions
-    └── STUDENT_GUIDE.md          # plain-language walkthrough for the first author
+│   ├── paper2_manuscript.template.md   the prose (edit this)
+│   ├── paper2_manuscript.md            generated paper
+│   └── paper2_manuscript.docx          generated Word manuscript
+├── docs/
+│   ├── METHODS.md               every decision and why; sources for the ratios
+│   ├── CODEBOOK.md              every column of every file
+│   ├── PRESS_BRIEF.md           for journalists: safe numbers, safe wording
+│   ├── REVISION_NOTES.md        what changed from the v3 draft, and why
+│   └── SUBMISSION_CHECKLIST.md  items the authors must complete before submitting
+└── archive/                     earlier versions (v1, v2, the v3 draft); see archive/README.md
 ```
 
-## Headline findings (all regenerated by `run_all.sh`)
+**To edit the paper:** change `manuscript/paper2_manuscript.template.md`, then run
+`bash run_all.sh`. Numbers go in as `{{key}}` placeholders (keys are listed in
+`output/numbers/*.json`). The build fails if a placeholder has no computed value.
 
-| # | Finding | Evidence |
-|---|---|---|
-| 1 | Mortality is **regime-gated and front-loaded** | Major Combat: 79.6% of deaths in 23.5% of days; phase η² = .76; combat-vs-ceasefire g = 3.4 (`t01`, `t02`, fig1/4) |
-| 2 | **Per-strike lethality collapsed 95%** | 15.4 → 0.7 Iranian deaths per strike location, combat vs resumption; Mann–Whitney p < .0001 (`t02_lethality`) |
-| 3 | **Civilian-facing targeting carries mortality** | b = 2.07*** per civilian-facing location; military-facing b = −0.47 n.s.; NB2 IRR 1.62*** (`t03`) |
-| 4 | Tempo–mortality association is **68% mediated** by target-set widening | indirect a×b = 1.02, bootstrap CI [0.60, 1.84], 10k seeded resamples (`t04`, fig5) |
-| 5 | **Marginal lethality steepens with facility damage** | strikes × damage interaction p = .006; simple slopes 0.18 → 0.63 → 1.07 (benchmark curve; HSSI variant same direction, n.s.) (`t05`, fig6) |
-| 6 | The direct toll is a **floor** | Iran 3,166–3,636 documented; 4:1 scenario → 15,830–18,180 total; Lebanon 14,965–21,540 (`t06`, fig7) |
-| 7 | Source divergence is **political fact, quantified** | Day-45 spread 3.8×; civilian vs military counts diverge in opposite directions; Day-57 dashboard re-anchoring −63% (`t07`, fig8) |
-| 8 | Core result is **stable under confidence weighting** | civfac coefficient 2.07 / 1.60 / 2.36 across all / HIGH-only / weighted variants (`t07_confidence_sensitivity`) |
+## Citation
 
-Read the full argument in [`manuscript/paper2_healthcare_collapse.md`](manuscript/paper2_healthcare_collapse.md).
-First authors start with [`docs/STUDENT_GUIDE.md`](docs/STUDENT_GUIDE.md).
+Osei Mensah E, Thomas JE. *Killed early, left damaged, counted short: deaths and
+health-system harm in the first 170 days of the 2026 US–Iran war.* IranWar.ai
+Research Agenda, Paper 2. 2026. github.com/jethomasphd/WarTheater, ResearchData/Paper2.
 
-## Data & citation
-
-- **Data:** IranWar.ai Event-Level Research Dataset v1.2 (`../releases/v1.2/`).
-- **Cite this paper:** IranWar.ai Research Agenda, Paper 2 (2026). *The Direct Toll Is a
-  Floor: Civilian-Facing Targeting, Health-System Degradation, and Mortality in the First
-  170 Days of the 2026 US–Iran War.* github.com/jethomasphd/WarTheater.
-
-## Scope & limitations
-
-This is a within-case ecological study of one conflict from contested OSINT data. Direct-
-death models cannot observe indirect mortality (that is Section 4.6's point); mediation is
-associational decomposition; moderation is time-confounded effect modification; and the
-21-event insult register is a trajectory proxy, not a damage census (WHO counted 307
-damaged facilities by Day 39 — which is why every degradation model runs twice, the second
-time on the benchmark-anchored curve). See manuscript §6 and `docs/METHODS.md` §7–9.
+Data: IranWar.ai Event-Level Research Dataset, release v1.2 (Days 0–170).
