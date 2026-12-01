@@ -1,183 +1,147 @@
-# Methods and design decisions — Paper 2
+# Methods — every decision, and why
 
-This document records the analytical choices behind Paper 2 in enough detail to audit or
-contest them. It complements the inline documentation in `src/` and is written so that the
-first author can defend every decision at a thesis committee or peer review.
+This file lists everything done to the data, with the reason for each step. If a
+step is not written here, the pipeline does not do it.
 
-## 1. Data source and pinning
+## Principle: the dataset is the source of truth
 
-- **Input:** `ResearchData/releases/v1.2/iranwar_event_dataset.csv` (frozen release; Days
-  1–170, 2026-02-28 → 2026-08-16; 4,612 event rows, 52 columns). The analysis is pinned to
-  the *frozen* release, not the moving root dataset, so it reproduces byte-for-byte
-  regardless of later dataset versions. Override with the `IRANWAR_DATASET` environment
-  variable.
-- Day 1 = 2026-02-28 (`BASELINE_DATE = 2026-02-27`, so war-day N = 2026-02-27 + N days).
-- All stochastic steps (the mediation bootstrap, the jitter in Figure 4) are seeded
-  (`SEED = 42`); the pipeline has no network or wall-clock dependence.
+The IranWar.ai dataset was compiled in real time. Deaths entered it as they were
+released, some on the day and some later. The real-time record can therefore
+differ from counts that institutions later revised or completed. That
+difference is part of what the dataset documents. The paper:
 
-## 2. Study design
+- analyses the real-time record **as recorded**, with no smoothing, reallocation or
+  correction;
+- takes institutional totals **from the same dataset** (the humanitarian and
+  infrastructure-damage records) and sets them beside the record;
+- reports differences between the two and does not resolve them.
 
-A retrospective **ecological time-series study** with the **conflict-day** as the unit of
-analysis (Days 1–170; N = 170). All variables are population-level daily aggregates.
-No individual-level data exist in the source, and no individual-level inference is made.
-This is the same unit and phase structure as Paper 1, so the two papers' findings compose.
+## The five processing decisions
 
-## 3. Outcome variables
+### D1. Release: frozen v1.2, Days 1–170
 
-Daily estimated killed by faction, from `casualties.json` rows (850 rows = 170 days × 5
-factions; **daily estimates, not cumulative**):
+`ResearchData/releases/v1.2/iranwar_event_dataset.csv` (4,612 rows; md5
+`9a2ac6b3afb7fbc2203ff248bac824fd`, checked by `00_build_data.py`). Day 1 is 28 February
+2026 and Day 170 is 16 August 2026. Paper 1 uses the same release, so the two papers
+share phases and days.
 
-- `iran_civ` — Iranian civilian estimated killed/day (primary outcome; 543 over the war)
-- `iran_mil`, `us_mil`, `leb_all`, `isr_mil` — the other factions
-- `killed_total` — sum across factions (secondary outcome; 6,213)
+### D2. Deaths: the daily death record, as recorded
 
-Two cumulative reference series come from the dashboard's daily snapshots
-(`hero-stats.json` history): `snap_iranian_killed`, `snap_lebanese_killed`,
-`snap_displaced`, `snap_children_killed`. Raw coverage is 107–126 of 170 days; missing days
-are **linearly interpolated** (interpolation affects display and terminal-value reads, not
-the daily outcome models, which never use snapshots as outcomes).
+Rows with `event_type == "daily_casualty_report"`: 850 rows, one for each of five groups
+on each of 170 days. Column `casualties_reported` is the number of deaths recorded *on
+that day* for that group. It is a daily figure, not a running total. The groups are
+Iran (civilian), Iran (military), Lebanon (all), US (military) and Israel (military).
 
-**Known internal divergence, carried forward rather than hidden:** the summed daily series
-runs below the terminal snapshots (Iran 3,166 vs 3,636, +14.8%; Lebanon 2,993 vs 4,308,
-+43.9%). Both totals are reported wherever a cumulative toll is used (see §9, and Table 6).
+- **Iranian deaths = civilian + military.** The main analyses use the total. The
+  civilian/military split in the record differs sharply from every institutional count
+  (Table 3): for example, Day 1 records 5 Iranian civilian deaths, on the day Amnesty
+  International verified 168 deaths at the Minab girls' school. The split is examined,
+  not relied on.
+- **Lebanon (all)** is not divided into civilians and combatants.
+- The dataset rates these rows as of medium confidence, and many values are rounded.
+  They are estimates compiled from released reports, not registry counts.
 
-## 4. Exposure variables
+### D3. Strike days: the coded strike file only
 
-- `strikes`, `retal` — Paper 1's primary tempo operationalization: distinct offensive
-  strike-file locations active per day (de-duplicating the target × active-day explosion)
-  plus discrete timeline events in the domain.
-- `strikes_civfac` / `strikes_milfac` — the strike-file locations split into
-  **civilian-facing** vs **military-facing** targets. A location-day is civilian-facing if
-  ANY of its target rows that day (a) has `infrastructure_target_type` in {civilian,
-  oil_infrastructure, communications, water_infrastructure} or (b) matches the
-  civilian-facing keyword pattern (hospital, clinic, medical, pharmaceutical, school,
-  residential, civilian, desalination, water, power plant, electric, refinery, oil, gas,
-  petrochemical, IRIB, broadcast, airport). Classifying at the location-day level prevents
-  multi-target locations from being double-counted across the two series
-  (`civfac + milfac ≤ strikes` is asserted at build time).
-  Rationale: oil/energy, communications, and water targets are "civilian-facing" in the
-  public-health sense — their destruction transmits harm to civilian populations even when
-  militaries classify them as dual-use.
+A day is a strike day if `strikes-iran.json` (the dataset's coded file of US and Israeli
+strike locations in Iran) has at least one location active that day: **68 days**.
 
-## 5. The health-system event register and the HSSI
+*Why not "any row in the STRIKE domain"?* The v3 draft used that rule and found 89
+strike days. But the STRIKE domain also contains timeline rows that are not strikes: for
+example "US 'locked and loaded' to restart combat" (Day 48), CENTCOM blockade statistics
+(Days 81, 85), "US pauses Iran strikes" (Day 147), and Israel's strikes in Lebanon (Day
+40). The coded strike file has none of these. No equivalent coded file exists for
+Lebanon, so strike days are defined for Iran only.
 
-**Construction (three stages, all in `src/util.py`):**
+### D4. Phases: Paper 1
 
-1. **Keyword screen.** `HEALTH_PAT` over STRIKE / RETALIATION / MILITARY / HUMANITARIAN
-   rows, excluding (a) headline-echo event types (cost, market, briefing, snapshot,
-   casualty-report rows repeat each day's narrative and would count one reported event many
-   times) and (b) static reference files (`global-bases.json`, `historical-comparison.json`).
-   The pattern covers facilities, workforce, supplies, WASH terms, and health institutions;
-   `hospital(?!i[sz])` deliberately excludes "hospitalized" (harm to people, not facilities).
-2. **De-duplication.** Strike-file locations collapse to one row per `source_record_id`,
-   dated to the first (onset) active day.
-3. **Rule classification + documented manual audit.** Rules assign five categories —
-   `facility_attack`, `workforce_harm`, `supply_disruption`, `wash_disruption`,
-   `access_disruption` (all *insults*) and `system_report` (surveillance signals, not
-   insults). Every screened row was then read by the authors; the corrections are recorded
-   **by event id with reasons** in `AUDIT_RECLASS` (6 rows), `AUDIT_EXCLUDE` (6), and
-   `AUDIT_MERGE` (5 duplicates across 5 incident groups). `00_build_panel.py` verifies at
-   run time that each audited id still exists and still contains its anchoring text, so the
-   audit cannot silently drift from the data. **Every screened row is retained** in
-   `data/health_system_events.csv` with `audit_action`, `audit_note`, and `counted`
-   columns — exclusions stay visible.
+Major Combat (1–40), First Ceasefire (41–129), Resumption (130–152) and Diplomatic Pause
+(153–170). Paper 1 derives these boundaries from the political narrative and
+corroborates them with structural-break tests. "The first 40 days" means Major Combat.
 
-**Result:** 82 screened rows → **21 counted insult events** (6 facility attacks, 6
-workforce-harm events, 6 WASH disruptions, 2 access disruptions, 1 supply disruption) and
-50 system reports.
+### D5. Death totals and the health-system record: copied, not constructed
 
-**The HSSI** (`hssi`, normalized `hssi_pct`) is the cumulative count of counted insult
-events through day *t* — an index of *reported salient insults*, in the spirit of
-event-count exposure measures (ACLED-style), not a census of damage. The system reports
-show true damage is far larger (WHO: 307 facilities by Day 39) than the reported-discrete-
-event count; the HSSI is therefore a *trajectory proxy*, and a second operationalization
-addresses its level bias:
+**Source.** Every record with `event_type` in {`humanitarian`, `infrastructure_damage`}
+(57 + 8 = **65 records**), read in full. Two kinds of item were copied out verbatim.
 
-**The benchmark-anchored facility-damage curve** (`facil_damage_bench`, `facil_damage_pct`)
-interpolates piecewise-linearly through institutionally reported cumulative Iranian
-facility-damage counts, each verified against its anchor row: Day 15 = 31 (Iran Health
-Ministry-linked reporting, EVT-0094), Day 39 = 307 (WHO, EVT-0390), Day 170 = 309 (IRCS,
-EVT-3304); 0 on Day 0, flat after Day 170's anchor. The ICRC Day-28 figure (25 damaged /
-9 out of service, EVT-0273) is *lower* than the Day-15 figure and is excluded from the
-monotone curve; the divergence is treated as a political fact and analyzed in `07`.
+**(1) Death totals (33).** Every cumulative death total (all deaths, or civilians) that a
+record attributes to a **named institution**: a government body or official, UN agency,
+Red Cross/Red Crescent body, or monitoring organisation (HRANA, Hengaw). Rules:
 
-Both operationalizations are used wherever degradation enters a model; their divergence is
-reported, not averaged away.
+- figures credited only to news outlets or trackers (Al Jazeera, PBS) are not used;
+- totals the record does not attribute (EVT-0089 "773+"; EVT-0818 "3,073") and a total
+  the record says the compiler reconciled (EVT-0754 "~2,915") are not used;
+- a figure restated later with the same source and value is used once, at its first date;
+- ranges are entered at their lower value ("3,540–3,546" → 3,540; "2,020–2,196+" → 2,020).
 
-## 6. Statistical procedures
+**(2) The health-system record (26).** Every report of harm to health care (damage,
+attacks, closures, evacuations, health workers killed), to water or power supplies serving
+civilians, or to medical supply, **whoever reported it**. The source is shown as the record
+names it ("Not attributed in the record" if none). Not included: reports of strain without
+harm ("medical facilities operating beyond capacity", EVT-0089) and strikes on power
+plants with no reported loss of supply (Bushehr nuclear plant).
 
-All models are estimable with a standard graduate behavioral-statistics toolkit.
+**(3) One illustration.** Amnesty International's verified toll for the Day-1 Minab school
+strike (168; EVT-0128), used in Finding 3.
 
-- **Phase comparison (02).** One-way ANOVA, Welch's ANOVA (reported "undefined" with a note
-  where a phase has zero variance), Kruskal–Wallis; pairwise Welch t-tests with **Holm**
-  correction; effect sizes η², ω², Hedges' g. Strike-day vs quiet-day Welch t and
-  Mann–Whitney U. Per-strike lethality (Iranian killed / strike location, strike days only)
-  compared Major Combat vs Resumption with Mann–Whitney U.
-- **Correlation and regression (03).** Pearson (lower triangle) and Spearman (upper)
-  matrices; lagged cross-correlations (0–7 days); hierarchical OLS (M1–M4) with
-  **Newey–West HAC standard errors (7-day lag)** because daily series are serially
-  dependent; negative-binomial (NB2) count models as distributional robustness. Full-sample
-  and Major-Combat-only estimates.
-- **Mediation (04).** Single-mediator model X = `strikes_milfac`, M = `strikes_civfac`,
-  Y = `iran_civ`; product-of-coefficients with a seeded nonparametric percentile bootstrap
-  (10,000 resamples of days) and the Sobel test for reference. X and M are
-  non-overlapping counts (military- vs civilian-facing locations).
-- **Moderation (05).** `iran_civ ~ strikes_c * W_c` with HAC SEs, W = each degradation
-  operationalization; simple slopes at W = mean ± 1 SD (HAC vcov delta method);
-  Johnson–Neyman boundary; kinetic-days-only sensitivity; a phase-interaction variant
-  (strikes × Resumption).
-- **Projection (06).** Literature indirect:direct mortality ratios (1:1 floor; 3:1; 4:1
-  Geneva Declaration average; 15:1 upper) applied to the documented direct toll under
-  BOTH direct-toll bases (daily-series sum and terminal snapshot). Projections are labeled
-  as scenario arithmetic, not estimates from these data.
-- **Source-divergence and confidence sensitivity (07).** A claims register of cumulative
-  Iranian-toll claims by named source (each anchored to an event id and verified at run
-  time); divergence ratios; the Day-57 dashboard re-anchoring event (9,226 → 3,375, ratio
-  2.73); and the core model (M3) re-estimated with exposure series rebuilt from (i) all
-  rows, (ii) HIGH-confidence rows only, (iii) confidence-weighted rows
-  (HIGH = 1.0, MEDIUM = 0.7, LOW = 0.4 — documented, admittedly arbitrary; the point is
-  the sensitivity, not the weights).
+Each of the 60 items stores its event id and a verbatim quote (`src/records.py`).
+`00_build_data.py` asserts on every run that each quote is present in that record and
+that the record is one of the 65.
 
-## 7. Interpretation discipline
+**Dating.** Each item is dated to the day it refers to. Where the record gives a date,
+that date is used ("by March 17" → Day 18; "April 20 figures" → Day 52). Otherwise the
+record's own day is used. Three items come from cumulative inventory records of the
+Day-170 release that state no compilation date (EVT-3304, EVT-3306). They are shown as
+"≤170" and are not counted as "after Day 40".
 
-- **Ecological design.** Day-level associations; no individual-level claims.
-- **Same-day mediation** is an associational decomposition of co-varying tempo components,
-  not a causal identification; the full-sample effect partly reflects regime switching
-  (war on/off), which is why the Major-Combat-only estimates (indirect CI includes 0) are
-  reported alongside.
-- **Two different lethality questions.** The per-strike *ratio of means* (Table 2c:
-  15.4 → 0.7 across regimes) and the *conditional slope* (moderation: steeper at high
-  degradation) answer different questions — average yield per strike vs marginal
-  association per additional strike within a day. Both are reported; the manuscript
-  explains the distinction.
-- **Direct deaths only.** The daily series records reported direct deaths. Indirect
-  mortality is *structurally unobservable* in this design — that is the point of §6's
-  projections, and the reason the moderation results cannot refute the indirect-mortality
-  mechanism.
-- **Discrepancies are political facts** (Manuscript §6.5). Source divergence is quantified
-  and interpreted, never averaged away.
+**Not reconciled.** Sources count different things: hospitals or all facilities,
+attacks or damage, verified or claimed. Some sources are parties to the conflict. All
+items are shown as reported, side by side.
 
-## 8. Reproducibility
+*Why only these 65 records?* The rule is simple to state and to check, and these records
+carry the dataset's institutional reporting. Its cost is that harms recorded only elsewhere
+are left out (for example, the Qeshm desalination plant strike, which exists only in the
+strike file). The manuscript lists this as a limitation.
 
-`bash run_all.sh` regenerates the panel, the register, all 20 tables, and all 8 figures in
-about a minute. Dependencies are pinned in `requirements.txt`. Every curated constant
-(audit decisions, benchmark anchors, toll claims, WASH exposure rows) is verified against
-the dataset at run time by anchor-text assertion, so upstream drift fails loudly rather
-than silently changing results.
+## What the paper does not do, and why
 
-## 9. Known limitations (paper-level)
+| Not done | Reason |
+|---|---|
+| A composite "health-system stress index" from keyword searches | The v1–v3 register needed 82 screened rows and 17 hand corrections; reviewers found it opaque. A one-sentence rule and a table of every item are clearer and checkable. |
+| Interpolating a damage curve between reported figures | Three to five points per series cannot define a curve. The v3 draft's main model depended entirely on how the curve was drawn (see `REVISION_NOTES.md` and `archive/v3_draft/check_draft_finding2.py`). |
+| Using the dashboard's running counters (`snapshot_*`) | They switch sources without notice (e.g. Iran: 9,226 → 3,375 overnight on Day 57) and needed interpolation over unobserved days. Named institutional figures replace them. |
+| Modelling the strike–death relationship | Not needed for the three questions; Paper 1 covers strike dynamics. |
+| Estimating indirect deaths | These data cannot observe them. Table 4 gives scenarios only. |
 
-1. Casualty inputs are contested estimates; the Day-45 cross-source spread is 3.8× and the
-   dashboard itself re-anchored its cumulative metric by −63% on Day 57. All headline
-   analyses use the dataset's conservative daily series; cumulative claims carry both
-   internal bases.
-2. The health-system register captures *reported, nationally salient* insults (21 events);
-   WHO/IRCS benchmarks show two orders of magnitude more facility damage. The register is
-   a trajectory proxy, mitigated by the benchmark-anchored curve.
-3. N = 40 for Major-Combat-only models; power is limited and those estimates are wide.
-4. HSSI/degradation is confounded with time and phase; the moderation result is an
-   observed effect-modification pattern, not proof of the resilience-erosion mechanism.
-5. Iranian reporting passed through internet blackouts (Manuscript §5); missingness is not
-   random with respect to intensity.
-6. No spatial analysis: strike coordinates exist, but hospital coordinates do not (seed
-   #4's Analysis 3 requires the WHO EMRO facility registry — future work).
+## The one statistical tool
+
+**Difference in mean daily deaths.** We regress daily deaths on a 0/1 indicator (Days 1–40
+vs 41–170; strike days vs other days). The coefficient is the difference in means. We
+report 95% confidence intervals and p-values from Newey–West (HAC) standard errors with a
+7-day window, which allows for correlation between neighbouring days (Newey & West 1987).
+Implementation: `common.mean_difference()`.
+
+Everything else is counting, shares and arithmetic.
+
+## Scenario ratios (Table 4): sources
+
+| Ratio | Source | What the source says |
+|---|---|---|
+| 3 : 1 and 15 : 1 | Geneva Declaration Secretariat (2008), *Global Burden of Armed Violence*, ch. 2 | "In the majority of conflicts since the early 1990s for which good data is available, the burden of indirect deaths was between three and 15 times the number of direct deaths." |
+| 4 : 1 | same | "A reasonable average estimate would be a ratio of four indirect deaths to one direct death in contemporary conflicts." |
+| (context) | same, discussion of Table 2.3 | The low ratio in Iraq 2003–07 "is partly due to the intensity of the violence and the relatively well-developed infrastructure (compared to other conflict zones)"; Kosovo 1998–99 was the one case where indirect deaths did not exceed direct deaths. |
+| 0.5 : 1 | Hagopian et al. (2013), *PLoS Med* 10(10):e1001533 | Iraq 2003–2011 national cluster survey: more than 60% of excess deaths were directly attributable to violence. That implies fewer than 0.67 indirect deaths per direct death; 0.5 : 1 is used as a round value in that range. |
+
+The scenarios multiply the real-time record (Iran 3,166; Lebanon 2,993) by each ratio.
+They show scale. They are not estimates, and the paper does not choose among them.
+Because Iran had a well-developed health system and infrastructure, the paper notes
+that the lower ratios may be the more plausible for Iran.
+
+## Checks built into the pipeline
+
+- Dataset checksum (D1).
+- 850 casualty rows; no missing day/group cell (D2).
+- Every institutional figure: event id exists, record type is in the 65, quote present (D5).
+- Manuscript: every `{{number}}` must be computed; no key may be defined twice; every
+  table must exist. Unused computed numbers are listed at build time.
+- Byte-identical outputs across runs (figures and .docx carry no timestamps).

@@ -1,42 +1,24 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-# Paper 2 — reproduce the entire analysis from the frozen v1.2 dataset.
+# Paper 2 — Killed early, left damaged, counted short.
+# One command rebuilds everything from the frozen v1.2 dataset:
 #
 #   bash run_all.sh
 #
-# Runs every step in order; regenerates data/panel_daily.csv,
-# data/health_system_events.csv, all tables in output/tables/, and all
-# figures in output/figures/. Deterministic: all bootstraps are seeded
-# (SEED=42). Takes ~1 minute.
+#   data/       daily.csv, institutional_figures.csv
+#   output/     tables (4), figures (3, PNG + PDF), numbers (every quoted value)
+#   manuscript/ paper2_manuscript.md (+ .docx if pandoc is installed)
+#
+# Deterministic: no random elements, no network access. About 30 seconds.
 # ---------------------------------------------------------------------------
 set -euo pipefail
-
 cd "$(dirname "$0")"
-export MPLBACKEND=Agg          # headless plotting
-export PYTHONHASHSEED=0         # determinism
+export MPLBACKEND=Agg PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1786838400
 
-echo "==> Paper 2: reproducible analysis pipeline"
-echo "    dataset: ../releases/v1.2/iranwar_event_dataset.csv (pinned)"
-echo
-
-STEPS=(
-  "00_build_panel.py"
-  "01_descriptives.py"
-  "02_phase_comparison.py"
-  "03_regression.py"
-  "04_mediation.py"
-  "05_moderation.py"
-  "06_indirect_burden.py"
-  "07_source_divergence.py"
-)
-
-for step in "${STEPS[@]}"; do
-  echo "==> python3 src/${step}"
-  ( cd src && python3 "${step}" )
-  echo
+echo "==> Paper 2: reproducible pipeline (dataset: ../releases/v1.2, frozen)"
+for step in 00_build_data 01_finding1_timing 02_finding2_health_system \
+            03_finding3_counted_short 04_build_manuscript; do
+  echo "--> src/${step}.py"
+  ( cd src && python3 "${step}.py" )
 done
-
-echo "==> DONE."
-echo "    Panel  : data/panel_daily.csv + data/health_system_events.csv"
-echo "    Tables : output/tables/*.csv   ($(ls output/tables | wc -l | tr -d ' ') files)"
-echo "    Figures: output/figures/*.png|pdf ($(ls output/figures | wc -l | tr -d ' ') files)"
+echo "==> Done. Read manuscript/paper2_manuscript.md (or .docx)."
