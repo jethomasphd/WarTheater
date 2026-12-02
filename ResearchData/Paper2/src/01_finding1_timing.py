@@ -35,14 +35,12 @@ def main() -> None:
         rows.append({
             "Phase": name,
             "Days": f"{lo}–{hi}",
-            "Share of the 170 days": pct(len(s) / LAST_DAY),
+            "Share of days": pct(len(s) / LAST_DAY),
             "Deaths recorded": fint(s.all_deaths.sum()),
-            "Share of all deaths": pct(s.all_deaths.sum() / total["all_deaths"]),
-            "Deaths per day, mean": f1(s.all_deaths.mean()),
-            "Iranian deaths (share of Iran's total)":
-                f"{fint(s.iran.sum())} ({pct(s.iran.sum() / total['iran'])})",
-            "Lebanese deaths (share of Lebanon's total)":
-                f"{fint(s.lebanon.sum())} ({pct(s.lebanon.sum() / total['lebanon'])})",
+            "Share of deaths": pct(s.all_deaths.sum() / total["all_deaths"]),
+            "Deaths per day": f1(s.all_deaths.mean()),
+            "Iran": fint(s.iran.sum()),
+            "Lebanon": fint(s.lebanon.sum()),
         })
     t1 = pd.DataFrame(rows)
     t1.to_csv(TAB_DIR / "table1_deaths_by_phase.csv", index=False)

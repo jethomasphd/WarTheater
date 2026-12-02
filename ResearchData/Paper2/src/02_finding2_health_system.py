@@ -11,7 +11,7 @@ Evidence: the institution-reported figures in data/institutional_figures.csv
 No index, no interpolation: each figure is shown as reported.
 
 Outputs
-  output/tables/table2_health_system_record.csv
+  output/tables/tableS1_health_system_record.csv  (supplementary Table S1)
   output/figures/fig2_left_damaged.(png|pdf)
   output/numbers/n2_health.json
 """
@@ -22,7 +22,7 @@ from common import (C_HEALTH, C_IRAN, C_LEB, C_WATER, EARLY_END, LAST_DAY,
                     TAB_DIR, apply_style, date_of, fint, load_daily, load_records,
                     mark_early, pct, savefig, write_numbers)
 
-# Short, plain wording for each figure (Table 2 and Figure 2). Keyed by id.
+# Short, plain wording for each report (Table S1 and Figure 2). Keyed by id.
 WHAT = {
     "IR-H1": "31 major hospitals damaged, 12 rendered inactive",
     "IR-H2": "13 attacks on health care verified",
@@ -70,7 +70,7 @@ def main() -> None:
     hs["what"] = hs.id.map(WHAT)
     hs = hs.sort_values(["as_of_day", "id"]).reset_index(drop=True)
 
-    # ------------------------------------------------------------- Table 2
+    # ------------------------------------------------------------ Table S1
     t2 = pd.DataFrame({
         "Day": hs.as_of_day.astype(int).astype(str),
         "Date": [date_of(x).strftime("%d %b") for x in hs.as_of_day],
@@ -81,8 +81,8 @@ def main() -> None:
     })
     t2.loc[hs.id.isin(UNDATED), "Day"] = "≤170"
     t2.loc[hs.id.isin(UNDATED), "Date"] = "by 16 Aug"
-    t2.to_csv(TAB_DIR / "table2_health_system_record.csv", index=False)
-    print("  wrote output/tables/table2_health_system_record.csv")
+    t2.to_csv(TAB_DIR / "tableS1_health_system_record.csv", index=False)
+    print("  wrote output/tables/tableS1_health_system_record.csv")
 
     # ------------------------------------------------------------- numbers
     v = rec.set_index("id")["value"]

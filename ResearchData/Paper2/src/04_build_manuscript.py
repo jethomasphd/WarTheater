@@ -61,14 +61,13 @@ def md_table(name: str) -> str:
 
 
 def word_count(md: str) -> int:
-    """Main text: Background through Conclusions, excluding tables, table
+    """Main text: Introduction through Conclusion, excluding tables, table
     notes, figure lines and headings."""
-    start, end = md.index("# Background"), md.index("# Declarations")
+    start, end = md.index("# Introduction"), md.index("# Declarations")
     words = 0
     for line in md[start:end].splitlines():
         s = line.strip()
-        if not s or s.startswith(("|", "#", "![", "*Deaths are", "*Record:",
-                                  "*\"Real-time", "*Indirect deaths =", "**Table")):
+        if not s or s.startswith(("|", "#", "![", "*Note.", "**Table")):
             continue
         words += len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’.,:%–\-]*", s))
     return words

@@ -12,9 +12,11 @@ then run `bash run_all.sh`.
 - [ ] **Acknowledgements**: confirm the named contributors agree to be listed.
 - [ ] **Target journal**: the manuscript follows a generic IMRAD layout with a structured
       abstract and a Declarations section (the BMC *Conflict and Health* convention).
-      Check the chosen journal's word and abstract limits; the abstract is about 340
-      words and some journals cap it at 250–300.
+      Check the chosen journal's word and abstract limits: the abstract is 282 words and
+      the main text about 2,430 words.
 - [ ] **Figures**: upload `output/figures/*.pdf` (vector) or the 300-dpi `.png` files
       if the journal asks for separate figure files.
 - [ ] **Data availability**: tag the repository commit, or archive it on Zenodo for a DOI,
       and cite that in the Availability statement.
+- [ ] **Published figures** (Discussion, Table 2): re-check `data/external_figures.csv`
+      against the sources just before submission, since official counts keep changing.

@@ -1,5 +1,5 @@
 ---
-title: "Killed early, left damaged, counted short: deaths and health-system harm in the first 170 days of the 2026 US–Iran war"
+title: "Killed early, left damaged, counted short: what a real-time record of the 2026 US–Iran war shows about deaths and health-system harm"
 ---
 
 **Eugene Osei Mensah, BSN, RN**^1^ and **Jacob E. Thomas, MA, PhD**^1^
@@ -8,184 +8,157 @@ title: "Killed early, left damaged, counted short: deaths and health-system harm
 
 Corresponding author: Jacob E. Thomas [contact to be completed at submission]
 
-Article type: Original research · Word count (main text, excluding tables, figure legends and references): {{WORDCOUNT}}
+Article type: Original research · Main text: {{WORDCOUNT}} words · 2 tables, 3 figures, 1 supplementary table
 
-Data: IranWar.ai Event-Level Research Dataset, release v1.2 (Days 1–170; 28 February–16 August 2026). Code and data: github.com/jethomasphd/WarTheater, `ResearchData/Paper2/`.
+Data and code: IranWar.ai Event-Level Research Dataset, release v1.2 (Days 1–170; 28 February–16 August 2026). github.com/jethomasphd/WarTheater, `ResearchData/Paper2/`.
 
 # Abstract
 
-**Background.** Wars kill directly, through violence, and indirectly, through damage to health care, water and power. Public tolls usually capture only direct deaths. Using an open dataset compiled in real time, we asked when the recorded deaths of the 2026 US–Iran war occurred, when harm to the health system was reported, and what the real-time death record can capture.
+**Background.** The first numbers the world sees about a war are now compiled in real time from open sources, increasingly with the help of artificial intelligence (AI). We used one such record to ask when people died in the 2026 US–Iran war, when the health system was harmed, and what kind of death a real-time record can count.
 
-**Methods.** Descriptive time-series study of Days 1–170 (28 February–16 August 2026) using the frozen v1.2 IranWar.ai Event-Level Research Dataset: its daily death record for five groups ({{total_deaths}} deaths), {{n_death_totals}} death totals published by named institutions and {{n_health_items}} reports of harm to health care, water, power and medical supply, all copied verbatim from its humanitarian and infrastructure-damage records; and its coded strike file. We compared mean daily deaths between periods with autocorrelation-robust 95% confidence intervals, set the record beside institutional totals, and applied published indirect-to-direct death ratios as scenarios.
+**Methods.** We analysed the frozen IranWar.ai Event-Level Research Dataset (v1.2), a daily open-source record of the war's first 170 days (28 February–16 August 2026). We used its daily death counts for five groups, its reports of harm to health care, water, power and medical supply, and its coded record of strike days. We compared periods by their average daily deaths, with confidence intervals that allow for day-to-day correlation.
 
-**Results.** The first 40 days ({{early_share_days}} of the period) held {{early_share_deaths}} of recorded deaths and {{iran_early_share}} of Iranian deaths; deaths averaged {{all_mean_early}} per day, against {{all_mean_later}} afterwards (difference {{all_diff}}; 95% CI {{all_ci}}). In Lebanon, {{lebanon_after}} deaths followed Day 40. Health-system harm followed the same clock: {{iran_fac_d39}} of the {{iran_fac_final}} damaged Iranian health facilities in the latest Red Crescent figure ({{iran_fac_share_d39}}) had been reported by Day 39, while in Lebanon health workers killed rose from more than {{lb_hw_0}} to {{lb_hw_1}} between Days {{lb_hw_day0}} and {{lb_hw_day1}}. Of Iranian deaths in the record, {{iran_on_strike_share}} fall on the {{share_strike_days}} of days with a recorded strike, and only {{cf_iran}} fall in the {{cf_days}}-day ceasefire. For Iranian civilians the record holds less than a third of the count of the monitoring group HRANA ({{record_civ_d39}} vs {{hrana_civ_d39}} by Day 39); Lebanon's health-ministry total ran {{lb_last_diff}} above the record by Day {{lb_last_day}}. Published ratios imply {{sc_iran_05}} (0.5:1) to {{sc_iran_4}} (4:1) indirect deaths in Iran.
+**Results.** Of {{total_deaths}} recorded deaths, {{early_share_deaths}} fell in the first 40 days ({{early_share_days}} of the period), including {{iran_early_share}} of Iranian deaths. Harm to Iran's health system was reported in the same weeks: {{iran_fac_d39}} of {{iran_fac_final}} damaged health facilities by Day 39. In Lebanon, where fighting continued, so did the killing of health workers (from more than {{lb_hw_0}} to {{lb_hw_1}} between Days {{lb_hw_day0}} and {{lb_hw_day1}}). Of recorded Iranian deaths, {{iran_on_strike_share}} fell on the {{share_strike_days}} of days with a recorded strike. Across an {{cf_days}}-day ceasefire the record holds {{cf_iran}}.
 
-**Conclusions.** Most recorded killing happened in six weeks, the same weeks in which the health system was damaged. Because the record counts deaths on the day of a strike, it cannot see the deaths that follow from that damage. Tolls from this war are floors and should be reported with source and date.
+**Conclusions.** Most recorded killing happened in six weeks, while the health system was also being damaged. Because the record counts deaths on strike days, it cannot see the deaths that follow from that damage. Official figures published since then differ from the real-time record and have themselves been revised up and down. Every toll from this war is a floor, and every count should carry its source and date.
 
-**Keywords:** armed conflict; civilian mortality; attacks on health care; indirect mortality; water and sanitation; mortality surveillance; Iran; Lebanon.
+**Keywords:** armed conflict; mortality; attacks on health care; open-source intelligence; real-time data; artificial intelligence; Iran; Lebanon.
 
-# Key messages
+# Why this matters
 
-- Four in five deaths recorded in the first 170 days of the war happened in the first 40. For Iran the figure is {{iran_early_share}}.
-- Iran's health system was damaged in the same weeks: {{iran_fac_d39}} of {{iran_fac_final}} damaged health facilities had been reported by Day 39. In Lebanon, where the killing went on, so did the killing of health workers.
-- The public death record counts people killed on the day of a strike. It cannot count people who die later because hospitals, water and power were damaged. Every death toll from this war is a floor, not a total.
+- **The window to protect people was weeks, not months.** Four in five recorded deaths happened in the first 40 days. For Iran, nearly all of them did.
+- **The health system was hit at the same time.** Hospitals were being damaged during the weeks they were needed most. Damage of this kind goes on killing people after the bombing stops, through untreated illness, unsafe water and lost power.
+- **The numbers are floors, and they move.** A real-time record counts the people killed on the day of a strike. Official counts released later differ from it, and some have been quietly revised. As AI systems increasingly write the first draft of these records, how a number was made matters as much as the number.
 
-# Background
+# Introduction
 
-A war kills people in two ways. Some die directly: a strike hits a building and the people inside are killed. Others die indirectly, weeks or months later, because the hospital that would have treated them is damaged, the water plant that supplied them is destroyed, or the road to the clinic is closed [1–3]. Direct deaths are usually counted, often on the day they occur. Indirect deaths are rarely counted as war deaths at all, because by the time they happen they look like ordinary medical deaths [4].
+Wars kill in two ways. Some people die directly, killed by a strike. Others die later, because the hospital that would have treated them, the water plant that supplied them or the power that ran their dialysis machine has been destroyed. The first kind of death is usually counted. The second rarely is.
 
-In most conflicts studied since the 1990s, indirect deaths have outnumbered direct deaths, by between three and 15 times [5]. The ratio is lower where violence is intense and infrastructure is well developed: a national household survey in Iraq found that more than 60% of excess deaths between 2003 and 2011 were violent [6]. Which ratio applies depends on what happens to the systems people rely on to survive. Health systems absorb shocks only while they keep their staff, supplies, power and buildings [7], and sustained bombardment removes exactly those things. For this reason the World Health Organization monitors attacks on health care as a distinct harm of war [8].
+The first numbers the public sees about a war are now assembled within hours from open sources: official statements, news reports, humanitarian agencies and monitoring groups. Increasingly, AI systems do the assembling. These real-time records shape what journalists report, what governments say and, eventually, what future AI systems learn. Yet we seldom ask what such a record is able to see.
 
-Public reporting of war deaths rarely reflects this. Tolls are compiled in real time from ministry bulletins, monitoring groups and news reports; they rise as deaths are confirmed, and they differ between sources. The debate over how many people have died in Gaza shows how quickly a documented count and a plausible total can diverge once indirect deaths are considered [9].
+The IranWar.ai Event-Level Research Dataset is one such record [1]. It has tracked the 2026 US–Iran war every day since the first strikes on 28 February 2026. AI research agents draft each day's update from curated sources, a human operator reviews it, and every record keeps its source and a confidence rating. Its frozen release v1.2 covers the war's first 170 days.
 
-The 2026 US–Iran war offers an unusual opportunity to examine these questions with daily data. It is the first sustained interstate air war of its size to have been tracked openly, every day, at the level of individual events, from its first hours [10]. The IranWar.ai dataset records each day's deaths as they were released, alongside the casualty totals and health-system figures published by named institutions. Here the dataset is the object of study: what it recorded, when, and what that implies about what it could not record.
+We used this record, and only this record, to answer three questions:
 
-We asked three questions, one for each finding:
-
-1. **When did the recorded deaths occur?** (Finding 1: killed early.)
-2. **When was harm to the health system, and to the water, power and supply lines it depends on, reported?** (Finding 2: left damaged.)
-3. **What does the real-time death record capture, and what lies outside it?** (Finding 3: counted short.)
+1. **When did the recorded deaths occur?**
+2. **When was harm to the health system reported?**
+3. **What kind of death does a real-time record count?**
 
 # Methods
 
-## Study design and data source
+## Data
 
-This is a descriptive time-series study. The unit of analysis is the conflict day; Day 1 is 28 February 2026, and the study covers Days 1–170 (to 16 August 2026). All analyses use the frozen v1.2 release of the IranWar.ai Event-Level Research Dataset ({{n_rows}} event records; [10, 11]). The pipeline checks the release's checksum before running, so the results reproduce exactly whatever later releases contain.
+We used the frozen v1.2 release of the IranWar.ai dataset: {{n_rows}} records covering Days 1–170 (28 February–16 August 2026), where Day 1 is the first day of the war [1]. The analysis checks the file's digital fingerprint (checksum) before it runs, so the results always come from the same frozen data. We took three things from the dataset and used them exactly as recorded.
 
-The dataset was compiled in real time by the IranWar.ai public dashboard from more than 60 source streams, including official statements, United Nations agencies, the Red Cross and Red Crescent, independent monitoring groups and news agencies [10]. Deaths entered it as they were released, some on the day and some later. We treat that record as the source of truth. Where the real-time record and the later totals published by named institutions differ, we report the difference; we do not adjust either.
+- **Daily deaths.** For each day and each of five groups (Iranian civilians, Iranian military, Lebanon, US military, Israeli military), the dataset records the number of deaths reported that day ({{n_casualty_rows}} records in all). We call this the **real-time record**. Iranian deaths are the civilian and military counts added together. Lebanese deaths are not divided into civilians and combatants.
+- **Reports of harm to the health system.** We read all {{n_records_read}} records that the dataset classes as humanitarian or infrastructure-damage events. From them we copied every report of harm to health care (damage, attacks, closures, evacuations, health workers killed), to water or power supplies serving civilians, or to medical supply. There were {{n_health_items}} such reports. Each was copied word for word with its record number, and each is dated to the day it describes.
+- **Strike days.** A strike day is a day on which the dataset's coded list of US and Israeli strike locations in Iran shows at least one active strike ({{n_strike_days}} of 170 days). No equivalent list exists for Lebanon.
 
-## The five processing decisions
-
-The full analysis rests on five decisions, which are listed here in full. The code applies these and nothing else.
-
-1. **Release.** The frozen v1.2 release, Days 1–170.
-2. **Deaths.** The dataset's {{n_casualty_rows}} daily death records (five groups × 170 days): Iranian civilians, Iranian military, Lebanon (all deaths, not divided into civilians and combatants), US military and Israeli military. Each is the number of deaths recorded *on that day* (not a running total), used exactly as recorded. We call the resulting daily series the **real-time record**. Iranian deaths are the civilian and military records added together; the civilian record is examined separately only in Finding 3.
-3. **Strike days.** A strike day is a day on which the dataset's coded strike file records at least one US or Israeli strike location in Iran as active ({{n_strike_days}} of 170 days). No equivalent coded file exists for strikes in Lebanon.
-4. **Phases.** The four phases defined in Paper 1 of this series [12]: Major Combat (Days 1–40), First Ceasefire (Days 41–129), Resumption (Days 130–152) and Diplomatic Pause (Days 153–170). "The first 40 days" means Major Combat.
-5. **Death totals and the health-system record.** We read all {{n_records_read}} records in the dataset classed as humanitarian or infrastructure-damage events and copied out two kinds of item. The first was every cumulative death total (all deaths, or civilians) that a record attributes to a named institution: a government body or official, UN agency, Red Cross or Red Crescent body, or monitoring organisation ({{n_death_totals}} totals). Figures credited only to news outlets, totals the record does not attribute, and repeats of an earlier figure were not used, and ranges were entered at their lower value. The second was every report of harm to health care (damage, attacks, closures, evacuations, health workers killed), to water or power supplies serving civilians, or to medical supply, whoever reported it ({{n_health_items}} reports, the *health-system record*). Each item is stored with its dataset event identifier and a verbatim quotation. The pipeline confirms on every run that each quotation is still present in its record. Each item is dated to the day it refers to: the date stated in the record where one is given (for example, "by March 17"), and otherwise the day of the record.
+We divided the war into the four phases used in Paper 1 of this series [2]: Major Combat (Days 1–40), First Ceasefire (Days 41–129), Resumption (Days 130–152) and Diplomatic Pause (Days 153–170).
 
 ## Analysis
 
-We used four plain tools.
+Most results are counts and percentages. To compare two sets of days, such as the first 40 days against the rest, we report the difference in average deaths per day with a 95% confidence interval. A confidence interval is the range within which the true difference plausibly lies. Because a deadly day tends to be followed by another, we used a standard method (Newey–West, with a seven-day window) that widens the interval to allow for that. We did not model, adjust or correct the data.
 
-- **Shares.** For each phase, its share of the 170 days and its share of recorded deaths; and, day by day, the cumulative share of deaths already recorded.
-- **Difference in mean daily deaths.** We compared mean deaths per day between two sets of days (Days 1–40 against Days 41–170, and strike days against other days). Each comparison is a regression of daily deaths on a 0/1 indicator; the coefficient is the difference in means. Because a deadly day tends to follow a deadly day, we report 95% confidence intervals and p-values from Newey–West standard errors with a seven-day window [13], which allow for that correlation.
-- **Side-by-side comparison.** For each institution-reported death total, we set beside it the real-time record's cumulative total on the same day, and report the difference as a percentage of the record.
-- **Scenarios.** Indirect deaths cannot be observed in these data. To show the scale they could reach, we multiplied the recorded direct deaths by four published indirect-to-direct ratios: 0.5:1, close to the Iraq 2003–2011 national survey (more than 60% of excess deaths violent) [6]; 3:1 and 15:1, the range seen in most conflicts since the 1990s [5]; and 4:1, which the Geneva Declaration Secretariat described as a "reasonable average estimate" for contemporary conflicts [5]. The same source notes that its lowest ratios arose where violence was intense and infrastructure relatively well developed, as in Iraq [5]. We report all four ratios and do not choose between them.
+## Reproducibility and ethics
 
-We did not build a composite index of health-system damage, interpolate between reported figures, or model how the deadliness of strikes changed with damage. There are too few reported damage figures (three to five per series) to support such models: any curve drawn between so few points is an assumption, and the results of such models depend on how it is drawn. We did not attempt to estimate indirect deaths from these data.
-
-## Reproducibility
-
-One command (`bash run_all.sh`) rebuilds the analysis files, every table, every figure and this manuscript from the frozen release in under a minute. Every number in the text is inserted from the analysis outputs rather than typed, so the text cannot drift from the results. The computation involves no random elements and needs no network access.
-
-## Ethics
-
-The study uses publicly released, aggregate records of deaths and events. It involves no contact with people and no individual-level data, and did not require ethical review.
+One command (`bash run_all.sh`) rebuilds every number, table and figure, and this manuscript, from the frozen dataset. Every number in the text is inserted automatically from the analysis. The study uses public, aggregate records and no information about individuals, so ethical review was not required.
 
 # Results
 
-## Finding 1: Killed early
+## 1. Killed early
 
-The real-time record holds {{total_deaths}} deaths over the 170 days: {{iran_total}} Iranian ({{iran_civ_total}} recorded as civilian and {{iran_mil_total}} as military), {{lebanon_total}} Lebanese, {{us_mil_total}} US military and {{israel_mil_total}} Israeli military.
+The real-time record holds {{total_deaths}} deaths over 170 days: {{iran_total}} Iranian, {{lebanon_total}} Lebanese, {{us_mil_total}} US military and {{israel_mil_total}} Israeli military (Table 1).
 
-Most of them were recorded early (Table 1; Figure 1). Major Combat, Days 1–40, made up {{early_share_days}} of the period but held {{early_share_deaths}} of the deaths ({{early_deaths}} of {{total_deaths}}). Half of all deaths had been recorded by Day {{day_half_all}}, and 80% by Day {{day_80_all}}. Deaths averaged {{all_mean_early}} per day in Days 1–40 and {{all_mean_later}} per day in Days 41–170, a difference of {{all_diff}} deaths per day (95% CI {{all_ci}}; {{all_p}}): about {{all_ratio}} times as many deaths per day in the first 40 days as in the 130 that followed.
+The first 40 days were {{early_share_days}} of the period but held {{early_share_deaths}} of the deaths ({{early_deaths}} of {{total_deaths}}; Figure 1). Half of all deaths had been recorded by Day {{day_half_all}}. Deaths averaged {{all_mean_early}} per day in the first 40 days and {{all_mean_later}} per day afterwards, a difference of {{all_diff}} deaths per day (95% confidence interval {{all_ci}}).
+
+For Iran the concentration was nearly complete: {{iran_early}} of {{iran_total}} Iranian deaths ({{iran_early_share}}) were recorded by Day 40, and {{iran_ceasefire}} in the {{cf_days}}-day ceasefire that followed. Lebanon was different. The fighting there did not stop, and {{lebanon_after}} Lebanese deaths were recorded after Day 40, about {{lebanon_ceasefire_per_day}} a day through the ceasefire.
 
 **Table 1. Deaths in the real-time record, by phase of the war.**
 
 {{TABLE:table1_deaths_by_phase}}
 
-*Deaths are those recorded each day in the dataset's daily death record for five groups (Iranian civilians and military, Lebanon, US military, Israeli military). Shares of deaths are shares of the {{total_deaths}} recorded over Days 1–170.*
+*Note. Deaths recorded each day in the dataset's daily death record. "Iran" includes civilian and military deaths. "Lebanon" is all deaths.*
 
-For Iran the concentration was nearly complete. By Day 40 the record held {{iran_early}} of its {{iran_total}} Iranian deaths ({{iran_early_share}}); half had been recorded by Day {{day_half_iran}}. Iranian deaths averaged {{iran_mean_early}} per day in Days 1–40 and {{iran_mean_later}} afterwards (difference {{iran_diff}}; 95% CI {{iran_ci}}). Across the {{cf_days}} days of the First Ceasefire the record holds {{iran_ceasefire}} Iranian deaths. The institutional counts in the dataset agree on this timing: HRANA's count of {{hrana_d39}} Iranian deaths was reached by Day 39, and the Legal Medicine Organization's forensic count of {{lmo_d52}} was published for Day 52.
+![**Figure 1. Killed early.** (A) Deaths recorded each day; the first 40 days are shaded. (B) Share of each group's deaths already recorded as the war went on. The dotted diagonal shows what an evenly paced war would look like.](../output/figures/fig1_killed_early.png){width=100%}
 
-Lebanon was different. The record holds {{lebanon_early_share}} of Lebanese deaths by Day 40 and {{lebanon_after}} after it, an average of {{lebanon_ceasefire_per_day}} deaths per day through the First Ceasefire, which did not end the fighting in Lebanon. The war's deadliest day in the record, Day {{peak_day}} ({{peak_deaths}} deaths, {{peak_lebanon}} of them in Lebanon), was the last day of Major Combat. Lebanese deaths averaged {{lebanon_mean_early}} per day in Days 1–40 and {{lebanon_mean_later}} afterwards (difference {{lebanon_diff}}; 95% CI {{lebanon_ci}}).
+## 2. Left damaged
 
-![**Figure 1. Killed early.** (A) Deaths recorded each day, by group; Days 1–40 (Major Combat) are shaded, and dotted lines mark the start of each later phase. (B) Share of each group's deaths already recorded, against the share of the 170 days elapsed; the dotted diagonal is what an evenly paced war would look like.](../output/figures/fig1_killed_early.png){width=100%}
+The dataset holds {{n_health_figures}} reports of harm to health care, water, power and medical supply (Figure 2; all are listed in Supplementary Table S1). Read in date order, they follow the same clock as the deaths.
 
-## Finding 2: Left damaged
+**In Iran, the damage was reported in the first 40 days.** By Day 15, reporting attributed to Iran's Health Ministry and Red Crescent described {{hosp_d15}} major hospitals damaged and 12 out of action. By Day 39 the Iranian Red Crescent reported {{iran_fac_d39}} health, medical and emergency facilities damaged. Its latest figure in the dataset is {{iran_fac_final}} facilities and 42 ambulances damaged, with seven hospitals evacuated. So {{iran_fac_share_d39}} of the facility damage on record had been reported by Day 39, the same weeks in which {{iran_early_share}} of Iranian deaths were recorded. Other sources counted differently, with fewer, verified attacks. The World Health Organization (WHO), for example, reported {{who_iran_d45}} verified attacks on health care in Iran by Day 45. All of them date the damage to the same weeks.
 
-The dataset's {{n_records_read}} humanitarian and infrastructure-damage records contain {{n_health_figures}} reports of harm to health care, water, power and medical supply (Table 2; Figure 2). Read in date order, they follow the same clock as the deaths.
+**In Lebanon, harm to health care continued with the killing.** By Day 69 the WHO had verified {{lb_attacks}} attacks on health care in Lebanon. The Lebanese health ministry's count of health workers killed rose from more than {{lb_hw_0}} on Day {{lb_hw_day0}} to {{lb_hw_1}} on Day {{lb_hw_day1}}.
 
-**In Iran, the damage was reported in the first 40 days.** By Day 15, Iranian Health Ministry and Red Crescent reporting described {{hosp_d15}} major hospitals damaged and 12 rendered inactive. The International Committee of the Red Cross (ICRC) reported {{icrc_d28}} hospitals damaged and nine out of service on Day 28; the UN Office for the Coordination of Humanitarian Affairs (OCHA) counted {{ocha_d35}} health and emergency centres damaged as of Day 35; and on Day 39 the Iranian Red Crescent reported {{iran_fac_d39}} health, medical and emergency facilities damaged. The latest Iranian Red Crescent figure in the dataset is {{iran_fac_final}} facilities and 42 ambulances damaged, with seven hospitals evacuated. By Day 39, therefore, {{iran_fac_d39}} of those {{iran_fac_final}} facilities ({{iran_fac_share_d39}}) had already been reported damaged, matching the {{iran_early_share}} of Iranian deaths recorded by Day 40. The sources count different things (hospitals or all facilities; attacks or damage) and do not agree on numbers. The World Health Organization's verified attacks on health care in Iran rose only from 13 (Day 15) to {{who_iran_d45}} (Day 45). Every series nonetheless dates the damage to the same weeks.
+**Harm to water and supply reached beyond the main fighting.** On Day 11 the International Committee of the Red Cross reported 30–40% of the electricity grid offline in western Iran and hospitals running on backup generators. After Day 40, the WHO's regional emergency supply hub in Dubai was put on hold (Day 45). On Day 140 the intake of the Bonji desalination plant in southern Iran was destroyed, cutting drinking water to about {{bonji_people}} people in 20 villages.
 
-**In Lebanon, harm to health care continued with the killing.** By Day 69 the World Health Organization had verified {{lb_attacks}} attacks on health care in Lebanon, with 103 deaths, and reported three hospitals and 41 primary health centres closed. The Lebanese health ministry's count of health workers killed rose from more than {{lb_hw_0}} on Day {{lb_hw_day0}} to {{lb_hw_1}} on Day {{lb_hw_day1}} (the UN reported at least {{lb_hw_un}} on Day 73). Over the same {{lb_hw_span}} days the real-time record added {{lb_deaths_between}} Lebanese deaths.
+![**Figure 2. Left damaged.** Deaths recorded each day in Iran and Lebanon, set against selected dated reports of harm to health care and to water, power and medical supply (all reports are in Supplementary Table S1). The first 40 days are shaded. D = day of the war.](../output/figures/fig2_left_damaged.png){width=100%}
 
-**Harm to water, power and medical supply reached beyond the fighting.** On Day 11 the ICRC reported 30–40% of the electricity grid offline in western Iran, water treatment disrupted in Ahvaz and Kermanshah, and hospitals running on backup generators. After Day 40, the World Health Organization's Dubai emergency logistics hub was put on hold (Day 45), and the Iranian Red Crescent said that a seized cargo ship had been carrying lifesaving medical supplies (Day 55; unverified). On Day 140, in the July resumption, the intake of the Bonji desalination plant near Jask was destroyed, leaving about {{bonji_people}} people in 20 villages without drinking water. In the same days Iranian strikes set two Kuwaiti power-and-desalination plants ablaze, in a country that draws about 90% of its drinking water from desalination. Of the {{n_health_figures}} reports, {{n_after_day40}} refer to days after Day 40, not counting three undated items from cumulative inventory records.
+## 3. Counted short
 
-**Table 2. The health-system record: every report of harm to health care, water, power and medical supply in the dataset's humanitarian and infrastructure-damage records.**
+**The record counts deaths on strike days.** {{n_strike_days}} of the 170 days ({{share_strike_days}}) had a recorded strike on Iran. Those days hold {{iran_on_strike}} of the {{iran_total}} Iranian deaths in the record ({{iran_on_strike_share}}; Figure 3A). Iranian deaths averaged {{iran_mean_strike}} per day on strike days and {{iran_mean_nonstrike}} on other days (difference {{iran_strike_diff}}; 95% confidence interval {{iran_strike_ci}}).
 
-{{TABLE:table2_health_system_record}}
+**When the strikes paused, the count stopped.** Across the {{cf_days}}-day First Ceasefire, which included {{cf_strike_days}} days of limited strikes on military sites and ships, the record holds {{cf_iran}} Iranian deaths and {{cf_iran_civ}} Iranian civilian deaths (Figure 3B). Over the same days the dataset recorded {{cf_harm_reports}} reports of harm to health care or medical supply: {{cf_harm_lebanon}} in Lebanon and {{cf_harm_other}} affecting Iran or the region.
 
-*Record: the dataset event identifier from which each row is copied; the pipeline checks the quoted text on every run. Items are shown as reported, with the source the record names, and are not reconciled: sources count different things, and some reports are unverified claims. Items dated ≤170 come from cumulative inventory records of the Day-170 release that do not state when they were compiled.*
+A record built in this way captures deaths reported as caused by a strike, on the day of the strike. A death from a missed dialysis session, a birth without a skilled attendant or illness from unsafe water happens later, and is recorded, if at all, as an ordinary medical death. Such deaths cannot appear in it.
 
-![**Figure 2. Left damaged.** Deaths recorded each day in Iran and Lebanon, set against selected dated reports of harm to health care and to water, power and medical supply from the health-system record (Table 2). Days 1–40 are shaded. D = day of the war. In Iran, deaths and reported health-facility damage both fall almost entirely within Days 1–40. In Lebanon both continued through the First Ceasefire.](../output/figures/fig2_left_damaged.png){width=100%}
-
-## Finding 3: Counted short
-
-**The real-time record counts deaths on strike days.** {{n_strike_days}} of the 170 days ({{share_strike_days}}) had a recorded strike on Iran. Those days hold {{iran_on_strike}} of the {{iran_total}} Iranian deaths in the record ({{iran_on_strike_share}}), and {{civ_on_strike_share}} of Iranian civilian deaths. Iranian deaths averaged {{iran_mean_strike}} per day on strike days and {{iran_mean_nonstrike}} on other days (difference {{iran_strike_diff}}; 95% CI {{iran_strike_ci}}; {{iran_strike_p}}). During the {{cf_days}}-day First Ceasefire, which included {{cf_strike_days}} days with limited strikes on military sites and tankers, the record holds {{cf_iran}} Iranian deaths and {{cf_iran_civ}} Iranian civilian deaths. A record built in this way captures deaths reported as caused by a strike, on the day of the strike. A death from a missed dialysis session, an unattended delivery or diarrhoeal illness after a water plant is destroyed happens later and is recorded, if at all, as a medical death. Such deaths cannot appear in it.
-
-**The record sits among the institutional counts, and is lowest for civilians** (Table 3; Figure 3). The total Iranian deaths reported by named institutions ranged from {{ir_min}} to {{ir_max}}. Near the end of Major Combat, Iran's Health Ministry reported {{moh_d39}}, HRANA {{hrana_d39}} and Hengaw {{hengaw_d40}}, a {{spread_d39_40}}-fold spread within two days; the real-time record stood at {{record_d39}}. For all Iranian deaths, then, the record lies inside the range of institutional counts. For Iranian civilians it lies below every one of them: {{record_civ_d39}} civilian deaths by Day 39, against HRANA's {{hrana_civ_d39}} ({{civ_ratio_d39}} times as many) and Hengaw's {{hengaw_civ_d40}}. A single incident shows the gap. On Day 1, a US strike on a girls' elementary school in Minab killed {{minab_killed}} people, mostly schoolchildren, according to Amnesty International's investigation recorded in the dataset; the real-time record holds {{minab_day1_civ}} Iranian civilian deaths for that day.
-
-**Running totals rise after the day.** In Lebanon the real-time record and the health ministry's running total agreed early in the war: {{lb_d16_record}} against {{lb_d16_value}} on Day 16. They then diverged as the ministry added deaths confirmed after the day they occurred; the dataset's records describe the ministry's total rising with debris recovery and upward revisions. By Day {{lb_last_day}} the ministry's total was {{lb_last_value}}, {{lb_last_diff}} above the record's {{lb_last_record}}.
-
-**Table 3. The real-time record beside institution-reported death totals on the same day.**
-
-{{TABLE:table3_record_vs_institutions}}
-
-*"Real-time record" is the cumulative sum of the dataset's daily death record through the stated day. Record: the dataset event identifier. "Difference" is the institution figure minus the record, as a percentage of the record. All Iranian figures are shown, together with {{n_lb_shown}} of the {{n_lb_totals}} Lebanese totals; all are plotted in Figure 3. HRANA: Human Rights Activists News Agency.*
-
-![**Figure 3. Counted short.** The real-time record (line, cumulative) beside death totals reported by named institutions (open markers), for (A) all Iranian deaths, (B) Iranian civilians and (C) Lebanon. Days 1–40 are shaded.](../output/figures/fig3_counted_short.png){width=100%}
-
-**What lies outside the record.** Indirect deaths are not in the record, and nothing in these data can measure them. Table 4 shows the scale they could reach under published ratios. Applied to the {{direct_iran}} Iranian deaths in the record, a ratio of 0.5:1 implies {{sc_iran_05}} indirect deaths; 3:1 implies {{sc_iran_3}}; 4:1 implies {{sc_iran_4}}, for a total of {{sc_iran_total_4}}; and 15:1 implies {{sc_iran_15}}. These are scenarios, not estimates.
-
-**Table 4. Scenarios: indirect deaths implied by published indirect-to-direct ratios.**
-
-{{TABLE:table4_indirect_scenarios}}
-
-*Indirect deaths = ratio × direct deaths in the real-time record ({{direct_iran}} Iranian; {{direct_lebanon}} Lebanese). Total = direct + indirect. No row is a measurement; the ratio for this war can be established only by a post-war mortality survey.*
+![**Figure 3. Counted short.** (A) Share of the 170 days that were strike days, and share of recorded Iranian deaths that fell on them. (B) Cumulative Iranian deaths in the real-time record. Ticks below the axis mark strike days; triangles mark reports of harm to health care, water or supply affecting Iran or the region.](../output/figures/fig3_counted_short.png){width=100%}
 
 # Discussion
 
-## Principal findings
+## What the record shows
 
-The three findings describe one process. Most of the recorded killing in the first 170 days of the 2026 US–Iran war happened in its first 40 days: four in five deaths overall, and {{iran_early_share}} of Iranian deaths. Damage to Iran's health system was reported over the same weeks, so the system met its largest surge of casualties while it was itself under attack. In Lebanon, where the killing continued after Day 40, so did attacks on health care and the killing of health workers. Harm to water, power and medical supply continued after the killing in Iran had largely stopped. The real-time record that measures all of this is built from deaths reported on the day of a strike. It therefore cannot contain the deaths that follow, later, from the damage. Its civilian category sits below every institutional civilian count, and in Lebanon running totals rose well above it.
+Read on its own terms, the IranWar.ai record tells a simple story. Most of the recorded killing happened in the first six weeks. Iran's health system was damaged in those same weeks, so it met its largest wave of casualties while it was itself under attack. And the record, built from daily reports of who was killed by which strike, falls silent when the strikes stop, even though the damage that goes on killing people does not.
 
-Taken together: **the war killed early, it left the systems people survive on damaged, and the count that results is short.**
+The first finding has a practical meaning. Measures to protect civilians, such as ceasefires, limits on targets near hospitals and pre-positioned medical supplies, do most good when they arrive in the first weeks. In this war, four in five recorded deaths had already occurred by Day 40.
 
-## Interpretation and comparison with other work
+## The same deaths, counted again
 
-*Timing.* The concentration of deaths in the opening weeks is consistent with an air campaign that struck a population which had not yet sheltered or fled, against a target set that was still intact. The difference between Iran and Lebanon shows that the phase boundaries were political: the ceasefire with Iran held as far as the record of Iranian deaths is concerned, while the fighting in Lebanon went on.
+How does the real-time record compare with the figures published since? Table 2 sets them side by side.
 
-*Health-system harm.* A mass-casualty surge is met with the staff, blood, beds and power available at that moment [7]. In Iran, the reported damage to hospitals and the largest wave of casualties fell in the same weeks, leaving no time to reinforce or resupply between them. The damage did not end when the killing did. The latest inventory lists {{iran_fac_final}} damaged facilities and seven evacuated hospitals, and attacks on water supplies continued into July. This is the setting in which indirect deaths accumulate "long after the shooting stops" [3].
+**Table 2. The IranWar.ai real-time record beside figures published since.**
 
-*Counting.* That the record falls short is not a defect peculiar to this dataset. Real-time death records are assembled mostly from reports of deaths attributed to violence at the time it occurs [4]. They will always miss later deaths, which household mortality surveys find only years afterwards [6]. This dataset makes the shortfall visible because it keeps the real-time record and the later institutional totals side by side. The Lebanese pattern, agreement at first and a widening gap afterwards, is what one would expect when one series adds deaths confirmed later and the other does not. The Iranian pattern, a several-fold spread between sources within two days, reflects a reporting environment of internet blackouts and competing claims, which the dataset documents [10].
+{{TABLE:table2_record_vs_published}}
 
-*Scale of what is missing.* The published range of indirect-to-direct ratios is wide [5, 6], and Iran differs from the low-income settings that dominate that range: it entered the war with a well-developed health system and infrastructure. The Geneva Declaration Secretariat attributed Iraq's comparatively low ratio partly to intense violence and relatively well-developed infrastructure [5], and the Iraq national survey found most excess deaths to be violent [6]. The lower scenarios in Table 4 may therefore be the more plausible for Iran. Even so, the 0.5:1 scenario implies {{sc_iran_05}} deaths outside the record. A 4:1 ratio, the figure behind widely reported estimates elsewhere [9], would imply a total of {{sc_iran_total_4}}. We present these figures as a range so that no single number is quoted as an estimate.
+*Note. Real-time record: deaths in the IranWar.ai daily record, Days 1–170. Published figures were located online and accessed on 2 December 2026; sources are listed under "Published sources" in the References. Differences are relative to the real-time record. The Iran row compares figures for roughly the same period, since the record holds almost no Iranian deaths after Day 40.*
 
-## Implications
+Three patterns stand out. For all Iranian deaths, the real-time record sits close to the main published counts, within about 15%. Yet nine months on, we could find no definitive total published by the government of Iran. Its own bodies gave different figures within a week of each other: 3,375 identified victims from the Legal Medicine Organization and 3,468 "martyrs" from the Foundation of Martyrs [P1]. For Iranian civilians the gap is large. The record labels {{civ_share_record}} of Iranian dead as civilians; the monitoring group HRANA counted at least {{ext_hrana_civ}} civilians, {{ext_civ_ratio}} times as many [P1]. The dataset itself shows why. Its own humanitarian records note Amnesty International's finding that {{minab_killed}} people, mostly schoolgirls, were killed by a single strike on a school in Minab on Day 1, yet its daily record lists {{minab_day1_civ}} Iranian civilian deaths for that day. In Lebanon, the health ministry's running total had reached {{ext_leb_aug}} five days after our study period ended, {{ext_leb_diff}} above the real-time record, and {{ext_leb_nov}} by November [P2, P3]. A running total keeps adding deaths that are confirmed later: bodies recovered, the wounded who die and corrections. A same-day record does not.
 
-1. **Protection has to come early.** In this war, four in five recorded deaths had occurred by Day 40. Measures meant to protect civilians, such as ceasefire diplomacy, restrictions on targets near hospitals, and pre-positioned medical supplies, achieve most when they arrive in the first weeks.
-2. **Protecting health care and water protects lives during the war and after it.** Damage to hospitals, power and water reduces the capacity to treat the injured now and creates the conditions for indirect deaths later. Damage to water and power infrastructure should be treated as an early warning of indirect deaths.
-3. **Report tolls as floors, with source and date.** A figure such as "3,166 Iranians killed" should be published as a floor, together with the institution that reported it and its date. The civilian category of the real-time record should not be quoted as the civilian toll.
+## Revised for accuracy, revised for advantage
 
-## Strengths and limitations
+Official numbers change after the fact. Sometimes this makes them more accurate. In April, the WHO found that a "glitch" in its surveillance system had entered some attacks on health care in Iran twice; it fixed the error and published the corrected count of 23 [P4]. The Lebanese ministry's rising total is another honest revision, a count catching up with the dead.
 
-The study's strengths are its simplicity and its transparency. It uses an open, frozen dataset; five stated processing decisions; no modelling beyond a difference in means; and items each traceable to a quoted dataset record. Every number is regenerated from the data by one command.
+Other revisions are harder to read. In July the Pentagon's public database of US military deaths fell from 18 to 14 overnight, effectively removing four troops killed since fighting resumed; the department cited "temporary data disruptions" [P5]. In September the Washington Post reported, citing six officials, that internal figures showed 22 or 23 deaths [P6]. The Defense Secretary called the report "a complete lie" [P7]. Within weeks the public count rose to 21, and then to 23 [P7, P8]. On the Iranian side, state bodies have published competing totals with no civilian breakdown, while monitoring groups abroad, with their own incentives, published higher ones. The dataset carried Iranian totals ranging from {{ds_ir_min}} to {{ds_ir_max}}.
 
-It also has limitations. (1) The real-time record is a compilation of released reports, not a death registry; its daily values are estimates, many of them rounded, and the dataset rates them as of medium confidence. (2) Its split between Iranian civilian and military deaths differs sharply from institutional counts, which is why our main analyses use total deaths. (3) The death totals and health-system reports come in part from parties to the conflict, use different definitions, and are shown unreconciled; some health-system reports are claims that could not be verified. (4) The health-system record lists reported harm, not a census, and is drawn from one class of records; harms recorded only elsewhere in the dataset are not included. (5) Strike days are defined for strikes on Iran only, because the dataset has no coded strike file for Lebanon. (6) The design is ecological and descriptive; it shows when things happened, not why. (7) The indirect-death scenarios rely on ratios imported from other wars and can be tested only by a post-war mortality survey.
+The numbers alone cannot tell us which revisions were honest corrections and which were managed. The original IranWar.ai paper argued that discrepancies like these should be read "as political facts before reading them as errors" [1]. Each one records who was counting, with what access and with what interest in the answer. What a frozen, dated record can do is show that a number moved, when it moved and in which direction. Without such a record, a revised figure simply replaces the old one, and the change disappears.
 
-# Conclusions
+## Daily open-source records in the age of AI agents
 
-In the first 170 days of the 2026 US–Iran war, most of the recorded killing happened in six weeks, and those were the same six weeks in which Iran's health system was damaged. The record that measures the war counts deaths on the day of a strike, so it cannot see the deaths that follow from that damage. The deaths that can be counted are not the whole toll, and every count from this war should be reported as a floor, with its source and its date. A post-war mortality survey is the only way to learn the rest.
+The record studied here was assembled by AI agents that read open sources every day, working under human review. This is quickly becoming the normal way the first draft of events is written. It happens in newsrooms, in markets, in humanitarian operations and in intelligence work, often without the reader knowing that a machine compiled what they are reading. The original IranWar.ai paper described the resulting "information flood" as having two layers [1]. One is structural: information is produced faster than anyone can check it. The other is strategic: actors deliberately exploit that speed.
+
+We expect three consequences. First, the real-time count will increasingly become the anchor. Whoever records first frames what everyone else believes, and official figures will arrive later as revisions to it rather than as the first word. Second, retrospective revision will become a quieter and more powerful lever. A number changed months later, after attention has moved on, will rarely be noticed unless someone kept the earlier version. Third, the records will feed on themselves. AI systems will summarise these records, and those summaries will train the next systems. Each step strips away the source and the caveat, a loop that can steadily distort what models learn [3].
+
+The defence is not a better number. It is a better record: frozen at regular intervals, dated, sourced, and kept with the competing counts beside it, so that a person or a machine can always ask where a number came from and how it changed. The IranWar.ai dataset was built as an experiment in this kind of transparency [1]. This paper is a small test of it. The same record that undercounts deaths also shows exactly how, and where to look for the rest.
+
+## What the record cannot count
+
+The deaths outside the record, the indirect deaths, cannot be measured from these data. Studies of earlier wars give a sense of their scale. In most conflicts since the 1990s, indirect deaths have outnumbered direct deaths by three to 15 times, and four indirect deaths for each direct death has been described as a reasonable average [4, 5]. The ratio has been lower where violence was intense and infrastructure relatively well developed, as in Iraq after 2003, where most excess deaths were violent [4, 6]. Iran resembles that case more than it resembles the low-income settings behind the higher ratios. Applied to the {{direct_iran}} Iranian deaths in the record, a ratio of 0.5 indirect deaths per direct death would mean {{sc_low}} deaths outside the record; the 4:1 average would mean {{sc_avg}}. These are illustrations, not estimates. Only a survey of households after the war can measure the true number [7].
+
+## Limitations
+
+The real-time record is a compilation of released reports, not a death registry. Its daily values are estimates, many rounded, and the dataset rates them as medium confidence. Its civilian and military labels for Iran should not be relied on. The health-system reports describe reported harm, not a full census, and come partly from parties to the conflict. Strike days are defined for Iran only. The study shows when things happened, not why. The published figures in Table 2 were located online, and later releases may change them.
+
+# Conclusion
+
+In the first 170 days of the 2026 US–Iran war, most of the recorded killing happened in six weeks. These were the same six weeks in which Iran's health system was damaged. The real-time record that measures the war counts deaths on the day of a strike, so it cannot see the deaths that follow from that damage. Official numbers published since differ from it and have been revised up and down. Every toll from this war is a floor. Every count should carry its source and its date, and a frozen copy should be kept, so that the record of a war cannot be quietly rewritten.
 
 # Declarations
 
-**Ethics approval and consent to participate.** Not applicable: the study uses publicly released, aggregate records and no individual-level data.
+**Ethics approval and consent to participate.** Not applicable: the study uses public, aggregate records and no individual-level data.
 
 **Consent for publication.** Not applicable.
 
-**Availability of data and materials.** The IranWar.ai Event-Level Research Dataset v1.2, the analysis code and all derived files are openly available at github.com/jethomasphd/WarTheater (`ResearchData/releases/v1.2/` and `ResearchData/Paper2/`).
+**Availability of data and materials.** The dataset (release v1.2), analysis code and all derived files are openly available at github.com/jethomasphd/WarTheater (`ResearchData/releases/v1.2/` and `ResearchData/Paper2/`). The published figures in Table 2 are listed with their web addresses in `ResearchData/Paper2/data/external_figures.csv`.
 
 **Competing interests.** [To be confirmed by the authors at submission.]
 
@@ -197,16 +170,29 @@ In the first 170 days of the 2026 US–Iran war, most of the recorded killing ha
 
 # References
 
-1. Murray CJL, King G, Lopez AD, Tomijima N, Krug EG. Armed conflict as a public health problem. BMJ. 2002;324(7333):346–349.
-2. Guha-Sapir D, van Panhuis WG. Conflict-related mortality: an analysis of 37 datasets. Disasters. 2004;28(4):418–428.
-3. Ghobarah HA, Huth P, Russett B. Civil wars kill and maim people—long after the shooting stops. Am Polit Sci Rev. 2003;97(2):189–202.
-4. Checchi F, Roberts L. Documenting mortality in crises: what keeps us from doing better? PLoS Med. 2008;5(7):e146.
-5. Geneva Declaration Secretariat. Global Burden of Armed Violence. Geneva: Geneva Declaration Secretariat; 2008. Chapter 2, The many victims of war: indirect conflict deaths.
+1. Thomas JE, Alpysbekova A, Osei Mensah E, Masara N, Sharma P. IranWar.ai: an open-source event-level dataset of the 2026 US–Iran conflict. Preprint; 13 May 2026. github.com/jethomasphd/WarTheater.
+2. IranWar.ai Research Agenda, Paper 1. Reciprocity without a lag: contemporaneous coupling and regime-contingent escalation in the 2026 US–Iran war. Working paper; 2026. github.com/jethomasphd/WarTheater, ResearchData/Paper1.
+3. Shumailov I, Shumaylov Z, Zhao Y, Papernot N, Anderson R, Gal Y. AI models collapse when trained on recursively generated data. Nature. 2024;631(8022):755–759.
+4. Geneva Declaration Secretariat. Global Burden of Armed Violence. Geneva: Geneva Declaration Secretariat; 2008. Chapter 2, The many victims of war: indirect conflict deaths.
+5. Khatib R, McKee M, Yusuf S. Counting the dead in Gaza: difficult but essential. Lancet. 2024;404(10449):237–238.
 6. Hagopian A, Flaxman AD, Takaro TK, Esa Al Shatari SA, Rajaratnam J, Becker S, et al. Mortality in Iraq associated with the 2003–2011 war and occupation: findings from a national cluster sample survey by the University Collaborative Iraq Mortality Study. PLoS Med. 2013;10(10):e1001533.
-7. Kruk ME, Myers M, Varpilah ST, Dahn BT. What is a resilient health system? Lessons from Ebola. Lancet. 2015;385(9980):1910–1912.
-8. World Health Organization. Surveillance System for Attacks on Health Care (SSA). Geneva: World Health Organization.
-9. Khatib R, McKee M, Yusuf S. Counting the dead in Gaza: difficult but essential. Lancet. 2024;404(10449):237–238.
-10. Thomas JE, Alpysbekova A, Osei Mensah E, Masara N, Sharma P. IranWar.ai: an open-source event-level dataset of the 2026 US–Iran conflict. Preprint; 2026. github.com/jethomasphd/WarTheater.
-11. IranWar.ai Event-Level Research Dataset, release v1.2 (Days 0–170). 2026. github.com/jethomasphd/WarTheater, ResearchData/releases/v1.2.
-12. IranWar.ai Research Agenda, Paper 1. Reciprocity without a lag: contemporaneous coupling and regime-contingent escalation in the 2026 US–Iran war. Working paper; 2026. github.com/jethomasphd/WarTheater, ResearchData/Paper1.
-13. Newey WK, West KD. A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. Econometrica. 1987;55(3):703–708.
+7. Checchi F, Roberts L. Documenting mortality in crises: what keeps us from doing better? PLoS Med. 2008;5(7):e146.
+
+**Published sources** (accessed 2 December 2026)
+
+- P1. Agence France-Presse. Iran reports 3,468 dead in war with US, Israel: official. Arab News, 18 April 2026. arabnews.com/node/2640414/middle-east
+- P2. Israeli strikes push up Lebanon's death toll, deepen economic strain. CGTN, 22 August 2026. news.cgtn.com
+- P3. Lebanon says death toll from Israeli aggression rises to 8,957. SANA, 6 November 2026. sana.sy/en/middle-east/2356453
+- P4. World Health Organization Regional Office for the Eastern Mediterranean. Middle East situation report 4, 2 April 2026. emro.who.int
+- P5. Pentagon lowers count of Iran war dead and wounded, sparking questions. ABC News / Good Morning America, 25 July 2026. goodmorningamerica.com
+- P6. Robertson N, Copp T, Strobel WP, Horton A. More U.S. troops have died amid Iran war than Pentagon has disclosed publicly. The Washington Post, 18 September 2026.
+- P7. Copp T, Robertson N, Horton A, Strobel WP. Pentagon raises official toll of troops who died during war with Iran to 21. The Washington Post, 10 October 2026.
+- P8. Pentagon Iran war troop deaths. Stars and Stripes, 29 October 2026. stripes.com
+
+# Supplementary Table S1
+
+**Table S1. Every report of harm to health care, water, power and medical supply in the dataset's humanitarian and infrastructure-damage records.**
+
+{{TABLE:tableS1_health_system_record}}
+
+*Note. Record: the dataset record each row is copied from; the analysis checks the quoted text on every run. Reports are shown as recorded, with the source the record names, and are not reconciled. Some are unverified claims. Items dated ≤170 come from cumulative inventory records of the Day-170 release that do not state when they were compiled.*
