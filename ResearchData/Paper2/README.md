@@ -1,7 +1,11 @@
 # Paper 2 — Killed Early, Left Damaged, Counted Short
 
-**Deaths and health-system harm in the first 170 days of the 2026 US–Iran war.**
-Eugene Osei Mensah, BSN, RN, and Jacob E. Thomas, MA, PhD · IranWar.ai Research Agenda, Paper 2
+**Deaths, hospitals and the limits of real-time counting in the 2026 US–Iran war.**
+Eugene Osei Mensah, BSN, RN · Prakhar Sharma, PhD · Aigerim Alpysbekova, MPH, PhD(c) ·
+Jacob E. Thomas, MA, PhD (senior author) · IranWar.ai Working Group · Working Paper No. 2
+
+**Formatted for SSRN.** Upload `manuscript/paper2_manuscript.pdf`. The form fields (title,
+authors, abstract, keywords, JEL codes) are ready to paste from `docs/SSRN_FORM.md`.
 
 > In the first 170 days of the war, most of the recorded killing happened in six
 > weeks. Those were the same six weeks in which Iran's health system was damaged.
@@ -95,7 +99,8 @@ Paper2/
 │   ├── METHODS.md               every decision and why; sources for the ratios
 │   ├── CODEBOOK.md              every column of every file
 │   ├── PRESS_BRIEF.md           for journalists: safe numbers, safe wording
-│   ├── REVISION_NOTES.md        what changed from the v3 draft, and why
+│   ├── REVISION_NOTES.md        what changed in each revision, and why
+│   ├── SSRN_FORM.md             generated: SSRN form fields to paste
 │   └── SUBMISSION_CHECKLIST.md  items the authors must complete before submitting
 └── archive/                     earlier versions (v1, v2, the v3 draft); see archive/README.md
 ```
@@ -106,8 +111,9 @@ Paper2/
 
 ## Citation
 
-Osei Mensah E, Thomas JE. *Killed early, left damaged, counted short: deaths and
-health-system harm in the first 170 days of the 2026 US–Iran war.* IranWar.ai
-Research Agenda, Paper 2. 2026. github.com/jethomasphd/WarTheater, ResearchData/Paper2.
+Osei Mensah E, Sharma P, Alpysbekova A, Thomas JE. *Killed early, left damaged, counted
+short: deaths, hospitals and the limits of real-time counting in the 2026 US–Iran war.*
+IranWar.ai Working Paper No. 2; December 2026. github.com/jethomasphd/WarTheater,
+ResearchData/Paper2.
 
 Data: IranWar.ai Event-Level Research Dataset, release v1.2 (Days 0–170).

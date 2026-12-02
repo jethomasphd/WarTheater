@@ -72,7 +72,7 @@ news reports.
 
 `output/figures/fig1_deaths_and_health_harm.png`, `fig2_counted_on_strike_days.png` and
 `fig3_official_count_moves.png` (300 dpi; vector PDFs alongside). Please credit them as:
-"Source: Osei Mensah & Thomas, IranWar.ai Research Agenda Paper 2, using the IranWar.ai
+"Source: Osei Mensah, Sharma, Alpysbekova & Thomas, IranWar.ai Working Paper No. 2, using the IranWar.ai
 Event-Level Research Dataset v1.2."
 
 ## Dates for reference
