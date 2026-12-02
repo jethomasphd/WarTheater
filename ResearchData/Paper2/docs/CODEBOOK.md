@@ -39,22 +39,35 @@ verified toll for the Minab school strike (`IR-C7`).
 | `source` | Source as the record names it ("Not attributed in the record" if none) |
 | `quote` | Verbatim text from the record. The pipeline checks it is present on every run |
 
+## `data/external_figures.csv` — figures published since (Discussion only)
+
+| Column | Definition |
+|---|---|
+| `id` | `EX-1` … `EX-11` |
+| `group` | Who was counted |
+| `value` | The figure as published |
+| `as_of` | Date the figure refers to |
+| `source` | Body that issued the figure |
+| `publisher` | Outlet where it was found, with date |
+| `url` | Web address |
+| `accessed` | Date accessed (2026-12-02) |
+| `note` | Caveats stated by the source |
+
 ## `output/tables/`
 
 | File | Manuscript |
 |---|---|
-| `table1_deaths_by_phase.csv` | Table 1 — deaths by phase |
-| `table2_health_system_record.csv` | Table 2 — the health-system record (26 reports) |
-| `table3_record_vs_institutions.csv` | Table 3 — real-time record beside institutional death totals |
-| `table4_indirect_scenarios.csv` | Table 4 — indirect-death scenarios |
+| `table1_first40_vs_rest.csv` | Table 1 — deaths in the first 40 days vs the remaining 130 |
+| `table2_record_vs_published.csv` | Table 2 (Discussion) — real-time record beside figures published since |
+| `tableS1_health_system_record.csv` | Supplementary Table S1 — every report of harm to health care, water, power and medical supply (26) |
 
 ## `output/figures/`
 
 | File | Manuscript |
 |---|---|
-| `fig1_killed_early` | Figure 1 — daily deaths; cumulative share |
-| `fig2_left_damaged` | Figure 2 — deaths against the dated health-system record |
-| `fig3_counted_short` | Figure 3 — real-time record against institutional totals |
+| `fig1_deaths_and_health_harm` | Figure 1 — deaths per day in Iran and Lebanon, with reports of health-system harm |
+| `fig2_counted_on_strike_days` | Figure 2 — share of strike days vs share of Iranian deaths on them |
+| `fig3_official_count_moves` | Figure 3 (Discussion) — the Pentagon's public count of US military deaths over time |
 
 ## `output/numbers/*.json`
 

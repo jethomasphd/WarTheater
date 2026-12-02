@@ -38,11 +38,19 @@ news reports.
 
 - "98.1% of Iranian deaths in the real-time record fall on days with a recorded strike."
 - "During the 89-day ceasefire, the real-time record lists 3 Iranian deaths."
-- "Published counts of Iranian deaths in early April ranged from 2,076 (Iran's Health
-  Ministry) to 7,650 (Hengaw)."
-- "For Iranian civilians, the real-time record's 522 deaths by 7 April were less than a
-  third of the 1,701 documented by the monitoring group HRANA."
-- "Lebanon's health ministry total was 24% higher than the real-time record by 2 June."
+
+**4. How the count moved after the fact (Discussion; published sources, accessed 2 Dec 2026)**
+
+- "Iran's government has published no definitive death toll. Two state bodies gave 3,375
+  and 3,468 within a week of each other in April." (AFP)
+- "The monitoring group HRANA counted at least 1,701 Iranian civilians killed, 3.1 times the
+  543 in the real-time record."
+- "Lebanon's health ministry reported 4,348 deaths by 21 August, 45% above the real-time
+  record, and 4,390 by 5 November."
+- "The Pentagon's public count of US military deaths fell from 18 to 14 in July, then rose
+  to 21 in October and to 23, after the Washington Post reported higher internal figures."
+- "In April the WHO removed duplicate entries caused by a glitch in its system for counting
+  attacks on health care in Iran."
 
 **What is not counted (scenarios, not estimates)**
 
@@ -62,8 +70,8 @@ news reports.
 
 ## Charts
 
-`output/figures/fig1_killed_early.png`, `fig2_left_damaged.png` and
-`fig3_counted_short.png` (300 dpi; vector PDFs alongside). Please credit them as:
+`output/figures/fig1_deaths_and_health_harm.png`, `fig2_counted_on_strike_days.png` and
+`fig3_official_count_moves.png` (300 dpi; vector PDFs alongside). Please credit them as:
 "Source: Osei Mensah & Thomas, IranWar.ai Research Agenda Paper 2, using the IranWar.ai
 Event-Level Research Dataset v1.2."
 

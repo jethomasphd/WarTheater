@@ -1,4 +1,38 @@
-# Revision notes — from the v3 draft to the submission version
+# Revision notes
+
+## Revision 3 (December 2026): a fast read, with a prophetic close
+
+Requested by the senior author: still too complex; some figures did not make sense; make
+it a fast, high-impact read; give the information-flood argument its own prophetic section.
+
+| Change | Detail |
+|---|---|
+| Length | Main text about 2,430 → 1,425 words; abstract 282 → about 200 words; 9 pages including references and supplement |
+| Figures | Each figure now shows one idea. **Fig 1:** deaths per day in Iran and Lebanon, with six labelled health-system reports on the same timeline (Findings 1 and 2 together). **Fig 2:** two bars: 40% of days had a recorded strike; 98% of Iran's recorded deaths fell on them. **Fig 3 (Discussion):** the Pentagon's public count of US military deaths, 18 → 14 → 18 → 21 → 23. Removed: cumulative-share curves and the five-row timeline |
+| Tables | Table 1 cut to the first 40 days vs the remaining 130 (4 rows). Table 2 (Discussion) cut to four short rows |
+| Prophetic section | New Discussion section, "The information flood: what comes next". It cites the first IranWar.ai paper's two-layer flood and its "political facts" stance, then makes four forecasts: machines write the first count; history is revised quietly; machines learn from machines; the uncounted disappear. It closes with the defence: a record that remembers |
+| Accuracy vs advantage | The WHO duplicate-entry fix (a correction) is set against the Pentagon's overnight drop and later rise, with the point that numbers alone cannot show intent but a frozen record can show the change |
+
+## Revision 2 (December 2026): simpler, shorter, clearer about why it matters
+
+Requested by the senior author: simpler and shorter, clearer about why the work matters,
+readable by a lay reader. IranWar.ai data only in the Introduction, Methods and Results;
+comparison with official figures, and the meta-argument about the information flood, in
+the Discussion.
+
+| Change | Detail |
+|---|---|
+| Length | Main text 3,457 → about 2,430 words; abstract 340 → 282 words; 4 tables → 2 (+1 supplementary) |
+| Why it matters | New three-bullet "Why this matters" panel after the abstract |
+| Data-only Results | The Results now use only the IranWar.ai record. The record-vs-institution comparison (old Table 3, old Figure 3) and the indirect-death scenarios (old Table 4) were removed from the Results |
+| New Figure 3 | Share of strike days vs share of deaths, plus the cumulative Iranian count flat through the ceasefire |
+| Health-system list | Old Table 2 is now Supplementary Table S1 |
+| Discussion | New Table 2 sets the real-time record beside figures published since (Iran, Iranian civilians, Lebanon, US military), each sourced online (`data/external_figures.csv`). New sections: revisions for accuracy (WHO duplicate fix, Lebanon running total) vs revisions that are harder to read (Pentagon count 18 → 14 → 21 → 23; Iran's competing state totals); daily AI-compiled open-source records and the information flood, citing the original IranWar.ai paper; indirect deaths as illustrations |
+| Language | Plain words throughout; statistical terms explained where used |
+
+---
+
+## Revision 1 — from the v3 draft to the first submission version
 
 **Feedback received on the v3 draft (`archive/v3_draft/paper2_v3_eugene_edit.docx`):**
 too dense and confusing; data cleaning and processing decisions unclear; simplify to three
@@ -84,7 +118,7 @@ e. **Keyword register removed.** The 21-event "Health-System Stress Index" (82 s
 f. **Dates.** "April 20 figures" is Day 52, not Day 53. Every dated figure was rechecked
    against the calendar.
 
-## 5. The scenarios (Table 4)
+## 5. The scenarios (Table 4 in Revision 1; Discussion text in Revision 2)
 
 - The draft's "1:1 very conservative floor" has no basis in the literature, and ratios
   below 1 occur (Iraq national survey; Kosovo). It was replaced by 0.5:1, from Hagopian

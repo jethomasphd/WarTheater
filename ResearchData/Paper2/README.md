@@ -13,7 +13,15 @@ Eugene Osei Mensah, BSN, RN, and Jacob E. Thomas, MA, PhD · IranWar.ai Research
 |---|---|---|
 | 1 | **Killed early** | Days 1–40 were 23.5% of the period and held 79.6% of the 6,213 recorded deaths, including 98.7% of Iran's. Lebanon was the exception: 1,212 Lebanese deaths came after Day 40. |
 | 2 | **Left damaged** | Of the 309 damaged Iranian health facilities in the latest Iranian Red Crescent figure, 307 (99.4%) had been reported by Day 39. In Lebanon, the health ministry's count of health workers killed rose from more than 100 (Day 49) to 127 (Day 93). Water and supply harm continued into July. |
-| 3 | **Counted short** | 98.1% of Iranian deaths in the real-time record fall on the 40% of days with a recorded strike. For Iranian civilians, the record holds less than a third of HRANA's count. Lebanon's ministry total ran 24% above the record by Day 95. |
+| 3 | **Counted short** | 98.1% of Iranian deaths in the real-time record fall on the 40% of days with a recorded strike. Across the 89-day ceasefire the record holds 3 Iranian deaths, so deaths caused later by the damage cannot appear in it. |
+
+**Structure.** Introduction, Methods and Results use IranWar.ai data only. The Discussion
+sets the real-time record beside official figures published since then (Table 2, all
+sourced online and listed in `data/external_figures.csv`). It covers revisions made
+for accuracy and revisions that are harder to read (Figure 3: the Pentagon's public count
+of US military deaths, 18 → 14 → 18 → 21 → 23). It closes with **"The information flood:
+what comes next"**, four forecasts about AI-written first counts and quiet revision,
+built on the first IranWar.ai paper. A short read: about 1,400 words of main text.
 
 **Read the paper:** [`manuscript/paper2_manuscript.md`](manuscript/paper2_manuscript.md)
 (Word version: `manuscript/paper2_manuscript.docx`).
@@ -29,7 +37,7 @@ bash run_all.sh
 ```
 
 The pipeline reads the frozen release `../releases/v1.2/iranwar_event_dataset.csv`
-and refuses to run if its checksum differs. It rebuilds the data files, the 4 tables,
+and refuses to run if its checksum differs. It rebuilds the data files, the tables,
 the 3 figures and the manuscript itself. Every number in the paper is inserted
 from the analysis outputs, never typed by hand. There is no randomness and no
 network access, and two runs produce byte-identical files.
@@ -73,9 +81,10 @@ Paper2/
 │   └── polish_docx.py           journal-style tables, page numbers, reproducible .docx
 ├── data/
 │   ├── daily.csv                170 days x 12 columns
-│   └── institutional_figures.csv  the same 60 items, verified
+│   ├── institutional_figures.csv  the same 60 items, verified
+│   └── external_figures.csv     later official figures used in the Discussion (URL + access date)
 ├── output/
-│   ├── tables/                  table1–table4 (.csv)
+│   ├── tables/                  table1, table2 (Discussion), tableS1 (supplement) (.csv)
 │   ├── figures/                 fig1–fig3 (.png 300 dpi + vector .pdf)
 │   └── numbers/                 every number quoted in the paper, as exact strings (.json)
 ├── manuscript/

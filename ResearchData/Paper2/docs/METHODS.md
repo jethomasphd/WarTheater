@@ -34,7 +34,7 @@ Iran (civilian), Iran (military), Lebanon (all), US (military) and Israel (milit
 
 - **Iranian deaths = civilian + military.** The main analyses use the total. The
   civilian/military split in the record differs sharply from every institutional count
-  (Table 3): for example, Day 1 records 5 Iranian civilian deaths, on the day Amnesty
+  (Discussion, Table 2): for example, Day 1 records 5 Iranian civilian deaths, on the day Amnesty
   International verified 168 deaths at the Minab girls' school. The split is examined,
   not relied on.
 - **Lebanon (all)** is not divided into civilians and combatants.
@@ -111,7 +111,7 @@ strike file). The manuscript lists this as a limitation.
 | Interpolating a damage curve between reported figures | Three to five points per series cannot define a curve. The v3 draft's main model depended entirely on how the curve was drawn (see `REVISION_NOTES.md` and `archive/v3_draft/check_draft_finding2.py`). |
 | Using the dashboard's running counters (`snapshot_*`) | They switch sources without notice (e.g. Iran: 9,226 → 3,375 overnight on Day 57) and needed interpolation over unobserved days. Named institutional figures replace them. |
 | Modelling the strike–death relationship | Not needed for the three questions; Paper 1 covers strike dynamics. |
-| Estimating indirect deaths | These data cannot observe them. Table 4 gives scenarios only. |
+| Estimating indirect deaths | These data cannot observe them. The Discussion gives two illustrations only. |
 
 ## The one statistical tool
 
@@ -123,7 +123,7 @@ Implementation: `common.mean_difference()`.
 
 Everything else is counting, shares and arithmetic.
 
-## Scenario ratios (Table 4): sources
+## Indirect-death ratios (Discussion): sources
 
 | Ratio | Source | What the source says |
 |---|---|---|
@@ -132,10 +132,28 @@ Everything else is counting, shares and arithmetic.
 | (context) | same, discussion of Table 2.3 | The low ratio in Iraq 2003–07 "is partly due to the intensity of the violence and the relatively well-developed infrastructure (compared to other conflict zones)"; Kosovo 1998–99 was the one case where indirect deaths did not exceed direct deaths. |
 | 0.5 : 1 | Hagopian et al. (2013), *PLoS Med* 10(10):e1001533 | Iraq 2003–2011 national cluster survey: more than 60% of excess deaths were directly attributable to violence. That implies fewer than 0.67 indirect deaths per direct death; 0.5 : 1 is used as a round value in that range. |
 
-The scenarios multiply the real-time record (Iran 3,166; Lebanon 2,993) by each ratio.
+The Discussion multiplies the real-time record for Iran (3,166) by 0.5 and by 4.
 They show scale. They are not estimates, and the paper does not choose among them.
 Because Iran had a well-developed health system and infrastructure, the paper notes
 that the lower ratios may be the more plausible for Iran.
+
+## Published figures used in the Discussion (`data/external_figures.csv`)
+
+The Introduction, Methods and Results use IranWar.ai data only. The Discussion sets the
+real-time record beside official and published figures that appeared later. These were
+located by web search on 2 December 2026 and entered by hand, one row per figure, each
+with the publisher, web address and access date:
+
+- Iran: Legal Medicine Organization (3,375 identified victims, 12 Apr), Foundation of Martyrs
+  (3,468, 18 Apr) and HRANA (≥3,636, of whom ≥1,701 civilians, 7 Apr), reported by AFP.
+- Lebanon: Ministry of Public Health totals since 2 March (4,348 on 21 Aug; 4,390 on 5 Nov).
+- US military: the Pentagon's public DCAS count over time (14 on 23 Jul after falling from
+  18; 18 on 18 Sep; 21 on 9 Oct; 23 on 29 Oct).
+- WHO: 23 verified attacks on health care in Iran after duplicate entries were removed
+  (situation report, 2 Apr).
+
+The pipeline renders Table 2 from this file and checks that every row has a web address.
+Later releases by these sources may change the figures.
 
 ## Checks built into the pipeline
 
