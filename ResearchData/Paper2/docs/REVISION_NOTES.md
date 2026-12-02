@@ -1,5 +1,18 @@
 # Revision notes
 
+## Revision 3 (December 2026): a fast read, with a prophetic close
+
+Requested by the senior author: still too complex; some figures did not make sense; make
+it a fast, high-impact read; give the information-flood argument its own prophetic section.
+
+| Change | Detail |
+|---|---|
+| Length | Main text about 2,430 → 1,425 words; abstract 282 → about 200 words; 9 pages including references and supplement |
+| Figures | Each figure now shows one idea. **Fig 1:** deaths per day in Iran and Lebanon, with six labelled health-system reports on the same timeline (Findings 1 and 2 together). **Fig 2:** two bars: 40% of days had a recorded strike; 98% of Iran's recorded deaths fell on them. **Fig 3 (Discussion):** the Pentagon's public count of US military deaths, 18 → 14 → 18 → 21 → 23. Removed: cumulative-share curves and the five-row timeline |
+| Tables | Table 1 cut to the first 40 days vs the remaining 130 (4 rows). Table 2 (Discussion) cut to four short rows |
+| Prophetic section | New Discussion section, "The information flood: what comes next". It cites the first IranWar.ai paper's two-layer flood and its "political facts" stance, then makes four forecasts: machines write the first count; history is revised quietly; machines learn from machines; the uncounted disappear. It closes with the defence: a record that remembers |
+| Accuracy vs advantage | The WHO duplicate-entry fix (a correction) is set against the Pentagon's overnight drop and later rise, with the point that numbers alone cannot show intent but a frozen record can show the change |
+
 ## Revision 2 (December 2026): simpler, shorter, clearer about why it matters
 
 Requested by the senior author: simpler and shorter, clearer about why the work matters,

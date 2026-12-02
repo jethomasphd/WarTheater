@@ -12,7 +12,6 @@ No index, no interpolation: each figure is shown as reported.
 
 Outputs
   output/tables/tableS1_health_system_record.csv  (supplementary Table S1)
-  output/figures/fig2_left_damaged.(png|pdf)
   output/numbers/n2_health.json
 """
 import matplotlib.pyplot as plt
@@ -22,7 +21,7 @@ from common import (C_HEALTH, C_IRAN, C_LEB, C_WATER, EARLY_END, LAST_DAY,
                     TAB_DIR, apply_style, date_of, fint, load_daily, load_records,
                     mark_early, pct, savefig, write_numbers)
 
-# Short, plain wording for each report (Table S1 and Figure 2). Keyed by id.
+# Short, plain wording for each report (Table S1). Keyed by id.
 WHAT = {
     "IR-H1": "31 major hospitals damaged, 12 rendered inactive",
     "IR-H2": "13 attacks on health care verified",
@@ -111,76 +110,6 @@ def main() -> None:
         "bonji_people": fint(v["WP-3"]),
     }
     write_numbers("n2_health", n)
-
-    # -------------------------------------------------------------- Figure 2
-    # One shared day axis; five stacked rows read top to bottom:
-    # Iranian deaths / Iran health care / Lebanese deaths / Lebanon health
-    # care / water, power and medical supply.
-    apply_style()
-    fig, axes = plt.subplots(
-        5, 1, figsize=(7.2, 6.4), sharex=True,
-        gridspec_kw={"height_ratios": [1.1, 1.25, 1.1, 1.0, 1.15], "hspace": 0.12})
-    x = d.index.values
-
-    def deaths_row(ax, y, color, label):
-        mark_early(ax)
-        ax.bar(x, y, width=1.0, color=color, lw=0)
-        ax.set_ylabel(label, rotation=0, ha="right", va="center", fontsize=7.2)
-        ax.set_ylim(0, max(y.max() * 1.15, 1))
-        ax.tick_params(axis="y", labelsize=6.5)
-
-    def events_row(ax, ids, color, label, offsets):
-        mark_early(ax)
-        ax.set_ylim(0, 1)
-        ax.set_yticks([])
-        ax.grid(False)
-        ax.spines["left"].set_visible(False)
-        ax.set_ylabel(label, rotation=0, ha="right", va="center", fontsize=7.2)
-        for fid in ids:
-            r = hs.loc[hs.id == fid].iloc[0]
-            day = int(r.as_of_day)
-            ytxt, ha, dx = offsets.get(fid, (0.5, "left", 1.5))
-            ax.plot([day], [ytxt], marker="o", ms=4.5, color=color,
-                    mec="white", mew=0.6, zorder=3)
-            ax.text(day + dx, ytxt, SHORT[fid], fontsize=6.4, va="center", ha=ha,
-                    color="#222222")
-
-    SHORT = {
-        "IR-H1": "D15  31 hospitals damaged, 12 inactive",
-        "IR-H3": "D28  ICRC: 25 hospitals damaged",
-        "IR-H5": "D35  OCHA: 334 centres",
-        "IR-H6": "D39  IRCS: 307 facilities damaged",
-        "IR-H8": "Latest IRCS figure: 309 facilities,\n42 ambulances, 7 hospitals evacuated",
-        "LB-H1": "D69  WHO: 152 attacks on health care",
-        "LB-H5": "D49  >100 health workers killed",
-        "LB-H3": "D73  ≥103 health workers killed (UN)",
-        "LB-H4": "D93  127 health workers killed",
-        "WP-1": "D11  ICRC: grid 30–40% offline in west;\nhospitals on generators",
-        "AC-1": "D45  WHO logistics hub on hold",
-        "AC-2": "D55  medical-supply cargo seized (claim)",
-        "WP-3": "D140  Bonji desalination intake destroyed\n(~10,000 people) and Kuwaiti\ndesalination plants ablaze",
-    }
-    deaths_row(axes[0], d.iran, C_IRAN, "Iranian deaths\nper day")
-    events_row(axes[1], ["IR-H1", "IR-H3", "IR-H5", "IR-H6", "IR-H8"], C_HEALTH,
-               "Health care,\nIran",
-               {"IR-H1": (0.83, "left", 1.5), "IR-H3": (0.61, "left", 1.5),
-                "IR-H5": (0.39, "left", 1.5), "IR-H6": (0.17, "left", 1.5),
-                "IR-H8": (0.55, "right", -2.0)})
-    deaths_row(axes[2], d.lebanon, C_LEB, "Lebanese deaths\nper day")
-    events_row(axes[3], ["LB-H5", "LB-H1", "LB-H3", "LB-H4"], C_HEALTH, "Health care,\nLebanon",
-               {"LB-H5": (0.84, "left", 1.5), "LB-H1": (0.62, "left", 1.5),
-                "LB-H3": (0.40, "left", 1.5), "LB-H4": (0.16, "left", 1.5)})
-    events_row(axes[4], ["WP-1", "AC-1", "AC-2", "WP-3"], C_WATER,
-               "Water, power,\nmedical supply",
-               {"WP-1": (0.74, "left", 1.5), "AC-1": (0.38, "left", 1.5),
-                "AC-2": (0.14, "left", 1.5), "WP-3": (0.50, "right", -2.0)})
-    axes[0].set_title("Health-system harm was reported on the same clock as the killing",
-                      loc="left")
-    axes[0].text(EARLY_END / 2, axes[0].get_ylim()[1] * 0.93, "Days 1–40",
-                 ha="center", va="top", fontsize=6.5, color="#555555")
-    axes[-1].set_xlim(0.5, LAST_DAY + 0.5)
-    axes[-1].set_xlabel("Day of the war (Day 1 = 28 February 2026)")
-    savefig(fig, "fig2_left_damaged")
 
 
 if __name__ == "__main__":

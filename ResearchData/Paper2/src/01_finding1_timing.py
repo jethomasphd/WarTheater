@@ -5,8 +5,8 @@ Finding 1 — Killed early.
 Question: when, across the 170 days, did the recorded deaths happen?
 
 Outputs
-  output/tables/table1_deaths_by_phase.csv
-  output/figures/fig1_killed_early.(png|pdf)
+  output/tables/table1_first40_vs_rest.csv
+  output/figures/fig1_deaths_and_health_harm.(png|pdf)
   output/numbers/n1_timing.json
 """
 import matplotlib.pyplot as plt
@@ -14,7 +14,8 @@ import numpy as np
 import pandas as pd
 
 from common import (C_INK, C_IRAN, C_LEB, C_OTHER, EARLY_END, LAST_DAY, PHASES,
-                    TAB_DIR, apply_style, f1, fint, fp, load_daily, mark_early,
+                    C_HEALTH, TAB_DIR, apply_style, f1, fint, fp, load_daily,
+                    load_records, mark_early,
                     mean_difference, pct, savefig, write_numbers)
 
 
@@ -29,22 +30,16 @@ def main() -> None:
     total = {c: d[c].sum() for c in ("all_deaths", "iran", "iran_civ", "lebanon", "other")}
 
     # ------------------------------------------------------------- Table 1
-    rows = []
-    for name, lo, hi in PHASES + [("All 170 days", 1, LAST_DAY)]:
-        s = d.loc[lo:hi]
-        rows.append({
-            "Phase": name,
-            "Days": f"{lo}–{hi}",
-            "Share of days": pct(len(s) / LAST_DAY),
-            "Deaths recorded": fint(s.all_deaths.sum()),
-            "Share of deaths": pct(s.all_deaths.sum() / total["all_deaths"]),
-            "Deaths per day": f1(s.all_deaths.mean()),
-            "Iran": fint(s.iran.sum()),
-            "Lebanon": fint(s.lebanon.sum()),
-        })
-    t1 = pd.DataFrame(rows)
-    t1.to_csv(TAB_DIR / "table1_deaths_by_phase.csv", index=False)
-    print("  wrote output/tables/table1_deaths_by_phase.csv")
+    # Two periods only: the first 40 days and the 130 that followed.
+    e, l = d.loc[1:EARLY_END], d.loc[EARLY_END + 1:]
+    rows = [("Days", EARLY_END, len(l), pct(EARLY_END / LAST_DAY))]
+    for lab, col in (("All deaths", "all_deaths"), ("Iran", "iran"), ("Lebanon", "lebanon")):
+        rows.append((lab, e[col].sum(), l[col].sum(), pct(e[col].sum() / total[col])))
+    t1 = pd.DataFrame([{"Group": r[0], "First 40 days": fint(r[1]),
+                        "Remaining 130 days": fint(r[2]),
+                        "Share in first 40 days": r[3]} for r in rows])
+    t1.to_csv(TAB_DIR / "table1_first40_vs_rest.csv", index=False)
+    print("  wrote output/tables/table1_first40_vs_rest.csv")
 
     # ------------------------------------------------- the one statistical test
     early = (d.index <= EARLY_END).astype(int)
@@ -104,51 +99,45 @@ def main() -> None:
     write_numbers("n1_timing", n)
 
     # -------------------------------------------------------------- Figure 1
+    # One figure for Findings 1 and 2: deaths per day in Iran and Lebanon, with
+    # a few dated reports of health-system harm written on the same timeline.
+    rec = load_records().set_index("id")
+    marks = {
+        "Iran": [("IR-H1", "31 hospitals\ndamaged", 0.66), ("IR-H6", "307 health\nfacilities\ndamaged", 0.66),
+                 ("WP-3", "Desalination\nplant destroyed:\n~10,000 people\nlose water", 0.66)],
+        "Lebanon": [("LB-H5", ">100 health\nworkers killed", 0.55),
+                    ("LB-H1", "152 attacks\non health care", 0.80),
+                    ("LB-H4", "127 health\nworkers killed", 0.80)],
+    }
     apply_style()
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.0),
-                               gridspec_kw={"width_ratios": [1.55, 1]})
-    mark_early(a)
-    x = d.index.values
-    a.bar(x, d.iran, width=1.0, color=C_IRAN, label="Iran", lw=0)
-    a.bar(x, d.lebanon, width=1.0, bottom=d.iran, color=C_LEB, label="Lebanon", lw=0)
-    a.bar(x, d.other, width=1.0, bottom=d.iran + d.lebanon, color=C_OTHER,
-          label="US and Israeli military", lw=0)
-    a.set_xlim(0.5, LAST_DAY + 0.5)
-    a.set_xlabel("Day of the war (Day 1 = 28 February 2026)")
-    a.set_ylabel("Deaths recorded that day")
-    a.set_title("A. Deaths recorded each day")
-    ymax = d.all_deaths.max() * 1.12
-    a.set_ylim(0, ymax)
-    labels = {"Major Combat": "Major\nCombat", "First Ceasefire": "First Ceasefire",
-              "Resumption": "Resump-\ntion", "Diplomatic Pause": "Pause"}
-    for name, lo, hi in PHASES:
-        a.text((lo + hi) / 2, ymax * 0.97, labels[name], ha="center", va="top",
-               fontsize=6.5, color="#555555")
-    a.legend(loc="center right", bbox_to_anchor=(1.0, 0.62))
-
-    days_share = x / LAST_DAY
-    b.plot([0, 1], [0, 1], color="#999999", lw=0.9, ls=":", label="Even pace")
-    b.plot(days_share, cs_ir.values, color=C_IRAN, lw=2, label="Iran")
-    b.plot(days_share, cs_lb.values, color=C_LEB, lw=2, label="Lebanon")
-    b.plot(days_share, cs_all.values, color=C_INK, lw=1.4, ls="--", label="All deaths")
-    b.axvline(EARLY_END / LAST_DAY, color="#BBBBBB", lw=0.8)
-    b.annotate(f"Day {EARLY_END}: {n['early_share_deaths']} of all deaths\n"
-               f"({n['iran_early_share']} of Iran's)",
-               xy=(EARLY_END / LAST_DAY, e.all_deaths.sum() / total["all_deaths"]),
-               xytext=(0.33, 0.36), fontsize=6.8,
-               arrowprops=dict(arrowstyle="-", color="#666666", lw=0.7))
-    b.set_xlim(0, 1)
-    b.set_ylim(0, 1.02)
-    b.set_xticks([0, .25, .5, .75, 1], ["0%", "25%", "50%", "75%", "100%"])
-    b.set_yticks([0, .25, .5, .75, 1], ["0%", "25%", "50%", "75%", "100%"])
-    b.set_xlabel("Share of the 170 days elapsed")
-    b.set_ylabel("Share of deaths already recorded")
-    b.set_title("B. How fast the toll accumulated")
-    b.grid(axis="x", color="#DDDDDD", lw=0.6)
-    b.legend(loc="lower right")
-    fig.tight_layout()
-    savefig(fig, "fig1_killed_early")
-
+    fig, axes = plt.subplots(2, 1, figsize=(7.2, 4.6), sharex=True,
+                             gridspec_kw={"hspace": 0.28})
+    for ax, (country, col, color) in zip(axes, (("Iran", "iran", C_IRAN),
+                                                ("Lebanon", "lebanon", C_LEB))):
+        ax.axvspan(0.5, EARLY_END + 0.5, color="#EFEFEF", lw=0, zorder=0)
+        ax.bar(d.index, d[col], width=1.0, color=color, lw=0, zorder=2)
+        top = 300
+        ax.set_ylim(0, top)
+        ax.set_yticks([0, 100, 200])
+        share = d.loc[1:EARLY_END, col].sum() / total[col]
+        ax.set_title(f"{country}: {pct(share, 0)} of recorded deaths in the first 40 days",
+                     loc="left")
+        for fid, label, yf in marks[country]:
+            day = int(rec.loc[fid, "as_of_day"])
+            ax.annotate(label, xy=(day, 0), xytext=(day, top * yf),
+                        ha="center", va="center", fontsize=6.6, color="#1B5E4B",
+                        arrowprops=dict(arrowstyle="-", color=C_HEALTH, lw=0.8,
+                                        shrinkA=10, shrinkB=0),
+                        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=C_HEALTH, lw=0.7),
+                        zorder=4)
+        ax.set_ylabel("Deaths per day")
+    axes[0].text(EARLY_END / 2, 285, "First 40 days", ha="center", va="top",
+                 fontsize=7, color="#555555")
+    axes[1].set_xlim(0.5, LAST_DAY + 0.5)
+    axes[1].set_xlabel("Day of the war (Day 1 = 28 February 2026)")
+    fig.text(0.01, -0.01, "Boxes: reports of harm to health care or water in the dataset, "
+             "placed on the day they describe.", fontsize=6.6, color="#555555")
+    savefig(fig, "fig1_deaths_and_health_harm")
 
 if __name__ == "__main__":
     main()

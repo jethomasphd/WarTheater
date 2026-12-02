@@ -14,8 +14,9 @@ Discussion (the record set beside figures published elsewhere)
   - indirect-death scenarios (published ratios x recorded direct deaths)
 
 Outputs
-  output/figures/fig3_counted_short.(png|pdf)
-  output/tables/table2_record_vs_published.csv   (Discussion table)
+  output/figures/fig2_counted_on_strike_days.(png|pdf)
+  output/figures/fig3_official_count_moves.(png|pdf)   (Discussion)
+  output/tables/table2_record_vs_published.csv          (Discussion)
   output/numbers/n3_count.json
 """
 import matplotlib.pyplot as plt
@@ -56,24 +57,17 @@ def main() -> None:
         return f"{'+' if pub >= base else '−'}{pct(abs(pub - base) / base, 0)}"
 
     rows = [
-        ("Iran, all deaths", cum["iran"],
-         "3,375 identified victims (Legal Medicine Organization, 12 Apr); 3,468 "
-         "(Foundation of Martyrs, 18 Apr); at least 3,636 (HRANA, 7 Apr). No definitive "
-         "government total located", f"{diff(v['EX-1'], cum['iran'])} to {diff(v['EX-3'], cum['iran'])}"),
-        ("Iranian civilians", cum["civ"],
-         "At least 1,701 (HRANA, 7 Apr). Iran's official bodies give no civilian figure",
+        ("Iran, all deaths", fint(cum["iran"]),
+         "3,375 to 3,636 (three Iranian and monitoring bodies, April); no final government total",
+         f"{diff(v['EX-1'], cum['iran'])} to {diff(v['EX-3'], cum['iran'])}"),
+        ("Iranian civilians", fint(cum["civ"]), "At least 1,701 (HRANA, 7 April)",
          f"{f1(v['EX-4'] / cum['civ'])} times"),
-        ("Lebanon, all deaths", cum["leb"],
-         "4,348 (Ministry of Public Health, 21 Aug); 4,390 (same, 5 Nov)",
-         diff(v["EX-5"], cum["leb"]) + " (21 Aug)"),
-        ("US military", cum["us"],
-         "Pentagon public count: 18 → 14 (23 Jul) → 18 (18 Sep) → 21 (9 Oct) → 23 (29 Oct)",
+        ("Lebanon, all deaths", fint(cum["leb"]), "4,348 (health ministry, 21 August)",
+         diff(v["EX-5"], cum["leb"])),
+        ("US military", fint(cum["us"]), "14, then 18, 21 and 23 (Pentagon, July–October)",
          f"{diff(v['EX-7'], cum['us'])} to {diff(v['EX-10'], cum['us'])}"),
     ]
-    t2 = pd.DataFrame(rows, columns=["Who", "Real-time record",
-                                     "Published since (source, date in 2026)", "Difference"])
-    t2["Real-time record"] = t2[
-        "Real-time record"].map(fint)
+    t2 = pd.DataFrame(rows, columns=["Who", "Real-time record", "Published later", "Gap"])
     t2.to_csv(TAB_DIR / "table2_record_vs_published.csv", index=False)
     print("  wrote output/tables/table2_record_vs_published.csv")
 
@@ -113,44 +107,50 @@ def main() -> None:
     }
     write_numbers("n3_count", n)
 
-    # -------------------------------------------------------------- Figure 3
+    # -------------------------------------------------------------- Figure 2
+    # Two bars: share of days with a recorded strike, share of deaths on them.
     apply_style()
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 2.9),
-                               gridspec_kw={"width_ratios": [1, 2.1]})
-    # A. share of days vs share of deaths
-    shares = {"Days": sd.mean(), "Iranian deaths\nrecorded": on / d.iran.sum()}
-    for i, (lab, s) in enumerate(shares.items()):
-        a.bar(i, s, color=C_IRAN, width=0.6)
-        a.bar(i, 1 - s, bottom=s, color="#D9D9D9", width=0.6)
-        a.text(i, s / 2, pct(s, 0), ha="center", va="center", color="white",
-               fontsize=8, fontweight="bold")
-    a.set_xticks([0, 1], list(shares))
-    a.set_ylim(0, 1)
-    a.set_yticks([0, .5, 1], ["0%", "50%", "100%"])
-    a.set_title("A. Share on strike days (blue)")
-    a.grid(False)
-    # B. cumulative Iranian deaths with strike days marked
-    mark_early(b)
-    b.plot(d.index, d.iran.cumsum(), color=C_IRAN, lw=1.8)
-    sdays = d.index[sd == 1]
-    b.vlines(sdays, -260, -60, color=C_INK, lw=0.6)
-    hd = harm[(harm.country.isin(["Iran", "Region", "Kuwait"])) &
-              (harm.as_of_day < 170)].as_of_day
-    b.scatter(hd, [3500] * len(hd), marker="v", s=14, color=C_HEALTH, zorder=3)
-    b.text(172, 3500, "harm to health,\nwater, supply\nreported",
-           fontsize=6.3, va="center", color=C_HEALTH)
-    b.text(172, -160, "strike\ndays", fontsize=6.3, va="center", color=C_INK)
-    b.text(85, 2350, "89-day ceasefire:\n3 Iranian deaths recorded", fontsize=6.8,
-           ha="center", color="#444444")
-    b.set_xlim(0.5, LAST_DAY + 0.5)
-    b.set_ylim(-300, 3800)
-    b.set_xlabel("Day of the war")
-    b.set_ylabel("Iranian deaths recorded\n(cumulative)")
-    b.set_title("B. The count grows only when strikes are recorded")
-    b.yaxis.set_major_formatter(plt.FuncFormatter(lambda y, _: f"{int(y):,}" if y >= 0 else ""))
-    fig.tight_layout()
-    savefig(fig, "fig3_counted_short")
+    fig, ax = plt.subplots(figsize=(7.2, 2.0))
+    bars = [("Days with a recorded strike on Iran", sd.mean()),
+            ("Recorded Iranian deaths that fell on those days", on / d.iran.sum())]
+    for y, (lab, val) in zip((1, 0), bars):
+        ax.barh(y, 1, color="#E3E3E3", height=0.55)
+        ax.barh(y, val, color=C_IRAN, height=0.55)
+        ax.text(val - 0.01, y, pct(val, 0), ha="right", va="center", color="white",
+                fontsize=11, fontweight="bold")
+        ax.text(0, y + 0.42, lab, ha="left", va="center", fontsize=8.5)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(-0.5, 1.75)
+    ax.axis("off")
+    savefig(fig, "fig2_counted_on_strike_days")
 
+    # -------------------------------------------------------------- Figure 3
+    # Discussion: the Pentagon's public count of US military deaths over time.
+    us = ext[ext.group == "US military"].copy()
+    us["date"] = pd.to_datetime(us.as_of)
+    us = us.sort_values("date")
+    fig, ax = plt.subplots(figsize=(7.2, 2.8))
+    ax.plot(us.date, us.value, color="#999999", lw=0.9, ls=":", zorder=1)
+    ax.scatter(us.date, us.value, s=36, color=C_INK, zorder=3)
+    for _, r in us.iterrows():
+        ax.text(r.date, r.value + 0.9, f"{int(r.value)}", ha="center", fontsize=8.5,
+                fontweight="bold")
+    ax.text(pd.Timestamp("2026-07-27"), 12.6, "23 July: falls overnight from 18 to 14;\n"
+            "Pentagon cites \"temporary data disruptions\"", fontsize=7, color="#444444",
+            va="center")
+    ax.text(pd.Timestamp("2026-09-18"), 15.4, "18 September: Washington Post\n"
+            "reports an internal count of 22–23", fontsize=7, color="#444444",
+            ha="center", va="center")
+    ax.set_ylim(10, 26)
+    ax.set_yticks([10, 15, 20, 25])
+    ax.set_ylabel("US military deaths\n(public count)")
+    ax.set_title("The official count moves: US military deaths in the Pentagon's public database",
+                 loc="left")
+    import matplotlib.dates as mdates
+    ax.xaxis.set_major_locator(mdates.MonthLocator())
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+    ax.set_xlim(pd.Timestamp("2026-07-10"), pd.Timestamp("2026-11-10"))
+    savefig(fig, "fig3_official_count_moves")
 
 if __name__ == "__main__":
     main()

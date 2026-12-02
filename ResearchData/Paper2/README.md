@@ -18,8 +18,10 @@ Eugene Osei Mensah, BSN, RN, and Jacob E. Thomas, MA, PhD · IranWar.ai Research
 **Structure.** Introduction, Methods and Results use IranWar.ai data only. The Discussion
 sets the real-time record beside official figures published since then (Table 2, all
 sourced online and listed in `data/external_figures.csv`). It covers revisions made
-for accuracy and revisions that are harder to read, and what daily AI-compiled
-open-source records mean for how wars are counted.
+for accuracy and revisions that are harder to read (Figure 3: the Pentagon's public count
+of US military deaths, 18 → 14 → 18 → 21 → 23). It closes with **"The information flood:
+what comes next"**, four forecasts about AI-written first counts and quiet revision,
+built on the first IranWar.ai paper. A short read: about 1,400 words of main text.
 
 **Read the paper:** [`manuscript/paper2_manuscript.md`](manuscript/paper2_manuscript.md)
 (Word version: `manuscript/paper2_manuscript.docx`).
