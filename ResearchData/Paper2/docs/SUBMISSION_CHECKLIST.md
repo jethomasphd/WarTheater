@@ -1,22 +1,27 @@
-# Submission checklist
+# SSRN posting checklist
 
-The manuscript is complete except for the items below, which only the authors can supply.
-Each appears in brackets in `manuscript/paper2_manuscript.template.md`. Edit them there,
-then run `bash run_all.sh`.
+The paper is formatted as an SSRN working paper: a one-page cover with title, authors,
+affiliation, abstract, keywords, JEL codes and suggested citation, followed by the main
+text, declarations, references and a supplementary table. `bash run_all.sh` rebuilds the
+PDF.
 
-- [ ] **Affiliations** for both authors (title page).
-- [ ] **Corresponding author** contact (title page).
-- [ ] **Competing interests** statement (Declarations).
-- [ ] **Funding** statement (Declarations).
-- [ ] **Authors' contributions**: confirm or edit the proposed CRediT-style wording (Declarations).
-- [ ] **Acknowledgements**: confirm the named contributors agree to be listed.
-- [ ] **Target journal**: the manuscript follows a generic IMRAD layout with a structured
-      abstract and a Declarations section (the BMC *Conflict and Health* convention).
-      Check the chosen journal's word and abstract limits: the abstract is about 200 words and
-      the main text about 1,430 words (a short-report length).
-- [ ] **Figures**: upload `output/figures/*.pdf` (vector) or the 300-dpi `.png` files
-      if the journal asks for separate figure files.
-- [ ] **Data availability**: tag the repository commit, or archive it on Zenodo for a DOI,
-      and cite that in the Availability statement.
-- [ ] **Published figures** (Discussion, Table 2): re-check `data/external_figures.csv`
-      against the sources just before submission, since official counts keep changing.
+**Before posting, the authors must:**
+
+- [ ] **Confirm author contributions** (Declarations; the proposed wording is marked
+      "[Authors to confirm]").
+- [ ] **State funding and competing interests** (Declarations; currently a placeholder).
+- [ ] **Add individual institutional affiliations if wanted.** The paper lists all authors
+      under the IranWar.ai Working Group. SSRN also asks for affiliations in its form.
+- [ ] **Re-check Table 2's published figures** (`data/external_figures.csv`) on the day
+      of posting, since official counts keep changing.
+
+**To post on SSRN (ssrn.com → Submit a paper):**
+
+1. Upload `manuscript/paper2_manuscript.pdf`.
+2. Paste the title, abstract, keywords and JEL codes from `docs/SSRN_FORM.md`.
+3. Add the four authors in order: Osei Mensah, Sharma, Alpysbekova, Thomas. Mark
+   Thomas as the contact author.
+4. Choose networks and eJournals (suggestions in `docs/SSRN_FORM.md`).
+
+To edit the paper: change `manuscript/paper2_manuscript.template.md` and rerun
+`bash run_all.sh`.

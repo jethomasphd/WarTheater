@@ -1,5 +1,14 @@
 # Revision notes
 
+## Revision 4 (December 2026): authorship, final clarity pass, SSRN format
+
+| Change | Detail |
+|---|---|
+| Authors | Eugene Osei Mensah (first), Prakhar Sharma (second), Aigerim Alpysbekova, Jacob E. Thomas (senior and corresponding), all as the IranWar.ai Working Group. Nigel Masara is not an author; the acknowledgement thanks all dataset contributors without names |
+| Why health facilities | New Introduction paragraph, "Why this paper looks at health facilities": hospitals are the link between the direct and indirect tolls, protected under the Geneva Conventions (GC IV, Art. 18) and UN Security Council Resolution 2286. Discussion lesson 2 is now "Protect health care, because it is where the second toll begins" |
+| Clarity | Title sharpened ("Deaths, Hospitals and the Limits of Real-Time Counting"); a one-sentence bottom line opens "The finding in brief"; numbered sections; references renumbered in order of first citation |
+| SSRN | One-page cover (title, authors, affiliation, working-paper number, date, abstract, keywords, JEL F51/H56/I18/D83, suggested citation); PDF built automatically; `docs/SSRN_FORM.md` generated with paste-ready form fields; use-of-AI statement added |
+
 ## Revision 3 (December 2026): a fast read, with a prophetic close
 
 Requested by the senior author: still too complex; some figures did not make sense; make
