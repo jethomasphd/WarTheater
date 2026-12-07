@@ -5942,5 +5942,241 @@
     "notes": "Nov 18: BM intercepted and Saada launch platform destroyed. Nov 19: two drones intercepted. Nov 20: BM intercepted; civil defense alerts for Jizan, Abha, Khamis Mushait.",
     "verified": true,
     "last_updated": "2026-11-27"
+  },
+  {
+    "id": "ret-2026-12-01-hormuz-mine-claims",
+    "city": "Strait of Hormuz",
+    "lat": 26.5,
+    "lng": 56.4,
+    "type": "iran_retaliation",
+    "weapon": "Naval mines (Iranian claim)",
+    "origin": "Iran (IRGC Navy)",
+    "first_strike": "2026-12-01",
+    "casualties_reported": "Not reported",
+    "casualties_source": "Iranian statements via Reuters/Nation Thailand",
+    "active_days": [
+      277,
+      278
+    ],
+    "notes": "Iran reported three tankers struck mines in the Strait (Dec 1) and said an 'offending' tanker struck a mine and caught fire on Dec 2 in a prohibited zone. CENTCOM maintains transit lanes are mine-free. Vessel names not released. Oil rose ~5% Dec 1.",
+    "verified": false,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-01-khamis-mushait-gas-station",
+    "city": "Khamis Mushait, Saudi Arabia",
+    "lat": 18.3,
+    "lng": 42.73,
+    "type": "houthi_attack",
+    "weapon": "Not specified (drone/missile)",
+    "origin": "Yemen (Houthis)",
+    "first_strike": "2026-12-01",
+    "casualties_reported": "Fire; no casualties reported",
+    "casualties_source": "Al Jazeera; Houthi spokesman Yahya Saree",
+    "active_days": [
+      277
+    ],
+    "notes": "Houthis attacked a gas station in southwestern Saudi Arabia, causing a fire; Saree claimed it as retaliation for Saudi strikes on Yemeni gas stations. Saudi Civil Defense issued alerts for Najran and Dhahran al-Janoub. No coalition comment.",
+    "verified": false,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-02-jazan-intercepts",
+    "city": "Jazan / western & southern Saudi Arabia",
+    "lat": 16.89,
+    "lng": 42.57,
+    "type": "houthi_attack",
+    "weapon": "2 ballistic missiles, cruise missile, drones",
+    "origin": "Yemen (Houthis)",
+    "first_strike": "2026-12-01",
+    "casualties_reported": "None reported",
+    "casualties_source": "Saudi forces via Wikipedia (2026 Yemen offensives)",
+    "active_days": [
+      277,
+      278
+    ],
+    "notes": "Dec 1-2: Saudi forces intercepted two Houthi ballistic missiles over Jazan Province, a cruise missile and drone in western KSA, and drones over Riyadh and southern KSA; on Dec 1 five drones were intercepted over eastern KSA. Saudi forces struck Houthi launchers in Hudaydah and Hajjah. Single cross-reference source; upgrade on Saudi MoD confirmation.",
+    "verified": false,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-02-lng-glasgow",
+    "city": "Strait of Hormuz",
+    "lat": 26.45,
+    "lng": 56.45,
+    "type": "iran_retaliation",
+    "weapon": "Unknown projectile/mine",
+    "origin": "Iran (attributed)",
+    "first_strike": "2026-12-02",
+    "casualties_reported": "Not reported",
+    "casualties_source": "JMIC advisory Dec 3 via gCaptain",
+    "active_days": [
+      278
+    ],
+    "notes": "Liberia-flagged LNG carrier Glasgow struck on Wednesday Dec 2, one of three recent attacks listed in JMIC's Dec 3 advisory. Exact position not released.",
+    "verified": true,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-03-riyadh-taawanyah",
+    "city": "Riyadh (Taawanyah Tower, city centre)",
+    "lat": 24.7,
+    "lng": 46.68,
+    "type": "houthi_attack",
+    "weapon": "Cruise missile (intercepted; debris impact)",
+    "origin": "Yemen (Houthis)",
+    "first_strike": "2026-12-03",
+    "casualties_reported": "4 wounded (2 Saudi, 2 Egyptian)",
+    "casualties_source": "Saudi Civil Defense via Al Jazeera, The New Arab",
+    "active_days": [
+      279
+    ],
+    "notes": "First Houthi attack to hit central Riyadh (previous hits were in the northern financial district). Houthis also claimed King Khalid International Airport, an East-West Pipeline pumping station, Shuqaiq power station and military sites in Jazan and Asir (claims unverified).",
+    "verified": true,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-03-saudi-naval-base-syrian-officers",
+    "city": "Saudi naval base (unnamed; location UNVERIFIED, Jeddah placeholder)",
+    "lat": 21.48,
+    "lng": 39.17,
+    "type": "houthi_attack",
+    "weapon": "Missile (per AP sources)",
+    "origin": "Yemen (Houthis), contested",
+    "first_strike": "2026-12-03",
+    "casualties_reported": "4 Syrian officers killed incl. navy commander Brig. Gen. Mohammad al-Saud; 7 injured (Reuters-cited)",
+    "casualties_source": "AP, Reuters (Syrian/regional officials, anonymous); Saudi & Syrian MoDs say training accident",
+    "active_days": [
+      279
+    ],
+    "notes": "Two Syrian and one regional official told AP the Houthis were responsible; four Syrian sources told Reuters the same. Saudi and Syrian defence ministries attribute the deaths to an error during a joint naval exercise and formed a joint investigation. Base name and coordinates not confirmed.",
+    "verified": false,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-04-hormuz-irgc-threats",
+    "city": "Strait of Hormuz / off Oman",
+    "lat": 26.3,
+    "lng": 56.5,
+    "type": "iran_retaliation",
+    "weapon": "IRGC aerial drones and missiles",
+    "origin": "Iran (IRGC)",
+    "first_strike": "2026-12-04",
+    "casualties_reported": "None from Iranian fire; 1 USAF F-16 lost to friendly fire, pilot rescued",
+    "casualties_source": "CENTCOM (X, Dec 6)",
+    "active_days": [
+      280
+    ],
+    "notes": "CENTCOM: F-16 ejection followed 'multiple IRGC-initiated aerial drone and missile threats launched toward commercial shipping and American forces in and near the Strait of Hormuz'; preliminary cause 'incorrect targeting by another U.S. aircraft'. Mehr claimed Iranian air defences downed the jet; Iran's Khatam al-Anbiya HQ said another F-16 fired the missile.",
+    "verified": true,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-04-fujairah-tanker",
+    "city": "Off Fujairah, UAE (Gulf of Oman)",
+    "lat": 25.12,
+    "lng": 56.5,
+    "type": "iran_retaliation",
+    "weapon": "Unknown projectile",
+    "origin": "Iran (attributed; IRGC claims a tanker explosion east of Hormuz)",
+    "first_strike": "2026-12-04",
+    "casualties_reported": "Several crew injured",
+    "casualties_source": "UKMTO via AFP/New Straits Times, The New Arab",
+    "active_days": [
+      280
+    ],
+    "notes": "Tanker caught fire in engine room 9 nm east of Fujairah after being hit by an 'unknown projectile'. Stars and Stripes: three crew from one vessel evacuated to hospital.",
+    "verified": true,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-05-uae-tanker-wave",
+    "city": "East of Fujairah and Dibba, UAE",
+    "lat": 25.4,
+    "lng": 56.55,
+    "type": "iran_retaliation",
+    "weapon": "Unknown projectiles; IRGC Navy claims explosions",
+    "origin": "Iran (IRGC Navy claim of 5 tankers)",
+    "first_strike": "2026-12-05",
+    "casualties_reported": "All crew safe in first Dec 5 incident; others unknown",
+    "casualties_source": "UKMTO via Argus Media; IRGC Navy via Tasnim/AP",
+    "active_days": [
+      281
+    ],
+    "notes": "UKMTO: three attacks on Dec 5 east of Fujairah and Dibba; one tanker hit 18 nm east of Fujairah, fire extinguished; the third, 10 nm east of Fujairah, was first logged as suspicious activity and later reclassified as an attack (Argus, Dec 7), and a Middle East-based trader said 'no STS operations were currently taking place there.' IRGC Navy said five tankers caught fire during ship-to-ship transfers on an 'unauthorised southern route' with AIS off. India's ports minister confirmed one vessel hit at Fujairah anchorage. IRGC count (5) and UKMTO count (3) differ.",
+    "verified": true,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-05-farasan-port",
+    "city": "Farasan Island, Saudi Arabia",
+    "lat": 16.7,
+    "lng": 42.12,
+    "type": "houthi_attack",
+    "weapon": "Ballistic missile",
+    "origin": "Yemen (Houthis)",
+    "first_strike": "2026-12-05",
+    "casualties_reported": "No injuries; limited damage",
+    "casualties_source": "Wikipedia (2026 Yemen offensives), cross-reference only",
+    "active_days": [
+      281
+    ],
+    "notes": "Houthi ballistic missile hit the marine pier at Farasan Port. The New Arab headline also reports a Houthi attack on a Saudi Red Sea port Dec 5. Houthis also reportedly targeted a power station on Farasan Island (unverified).",
+    "verified": false,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-06-riyadh-faisaliah",
+    "city": "Riyadh (Al Faisaliah Tower)",
+    "lat": 24.6906,
+    "lng": 46.6853,
+    "type": "houthi_attack",
+    "weapon": "Drone (likely, per regional official)",
+    "origin": "Yemen (Houthis)",
+    "first_strike": "2026-12-06",
+    "casualties_reported": "Limited material damage; no casualties reported",
+    "casualties_source": "Saudi Civil Defense via The National; AP/NPR",
+    "active_days": [
+      282
+    ],
+    "notes": "Houthis had warned on Dec 5 they would target Al Faisaliah and Aramco HQ and told workers to leave. First confirmed direct hit on the tower; Reuters calls it the fifth Houthi strike on an office tower in the Saudi capital since November (PIF HQ struck twice and Aramco's offices once in November). Canada condemned the attack; GCC Secretary-General Jasem Mohamed AlBudaiwi called it 'an act of terrorism that warrants immediate international accountability' (Al Jazeera); coalition spokesman Turki al-Maliki said there were no injuries.",
+    "verified": true,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-06-khor-fakkan-sohar",
+    "city": "Off Khor Fakkan, UAE and off Sohar, Oman",
+    "lat": 25.35,
+    "lng": 56.45,
+    "type": "iran_retaliation",
+    "weapon": "Unknown projectile (Khor Fakkan); 'military forces' incident (Sohar)",
+    "origin": "Iran (attributed)",
+    "first_strike": "2026-12-06",
+    "casualties_reported": "No casualties",
+    "casualties_source": "UKMTO via ABC News, Argus",
+    "active_days": [
+      282
+    ],
+    "notes": "Tanker at anchor off Khor Fakkan 'struck by an unknown projectile', crew safe. Hours later an LPG tanker had a 'maritime security incident involving... military forces' off Sohar (24.5N, 56.9E). ABC: six tanker incidents since Dec 4, five classified as attacks.",
+    "verified": true,
+    "last_updated": "2026-12-07"
+  },
+  {
+    "id": "ret-2026-12-07-southern-hormuz-tanker",
+    "city": "Southern Strait of Hormuz",
+    "lat": 26.2,
+    "lng": 56.6,
+    "type": "iran_retaliation",
+    "weapon": "Unknown projectile (Iran's navy claims mine)",
+    "origin": "Iran (attributed)",
+    "first_strike": "2026-12-07",
+    "casualties_reported": "No casualties or environmental damage",
+    "casualties_source": "UKMTO via Middle East Eye, Al Jazeera",
+    "active_days": [
+      283
+    ],
+    "notes": "Iran's navy claimed an oil tanker hit a mine in the east of the waterway; UKMTO reported an unknown projectile.",
+    "verified": true,
+    "last_updated": "2026-12-07"
   }
 ]
