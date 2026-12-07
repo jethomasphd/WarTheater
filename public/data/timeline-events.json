@@ -11932,5 +11932,68 @@
     "category": "political",
     "source": "Stars and Stripes Dec 7 / Kaine office statement Dec 1 / Tasnim (citing draft proposal)",
     "data_point": "Dec 11 deadline"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "day",
+    "title": "Houthi missile debris hits central Riyadh",
+    "description": "Debris from an intercepted Houthi cruise missile struck the Taawanyah Tower, wounding four (two Saudis, two Egyptians), the first Houthi hit on central Riyadh. The Houthis claimed four attacks that day, including King Khalid airport and an East-West Pipeline pumping station.",
+    "category": "military",
+    "source": "Al Jazeera / The New Arab",
+    "data_point": "4 wounded"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "day",
+    "title": "Syria's navy chief killed at Saudi naval base",
+    "description": "Brig. Gen. Mohammad al-Saud and three other Syrian officers were killed at a Saudi naval base; AP and Reuters sources blamed a Houthi strike. Saudi and Syrian defence ministries called it a training accident and opened a joint investigation.",
+    "category": "military",
+    "source": "AP via CTV/NBC / Reuters via ynetnews / Jerusalem Post",
+    "data_point": "4 Syrian officers killed"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "day",
+    "title": "CENTCOM: 163 ships turned back by blockade",
+    "description": "CENTCOM said the 'ironclad' blockade had turned around 163 commercial vessels, releasing imagery of USS Donald Cook and USS Wayne E. Meyer on patrol. It covers all commercial vessels entering or leaving Iranian ports.",
+    "category": "military",
+    "source": "CENTCOM via Iran International",
+    "data_point": "163 redirected"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "day",
+    "title": "Second IRGC mine-laying drone destroyed",
+    "description": "A US aircraft destroyed an IRGC sea drone launched from Iran's central coast to lay mines in Hormuz, announced Dec 4. CENTCOM said lanes remain mine-free and over 4,000 ships carrying over 2 billion barrels have transited under US protection.",
+    "category": "military",
+    "source": "CENTCOM via Shafaq News / The National Desk / gCaptain",
+    "data_point": "2nd mine-laying USV"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "day",
+    "title": "US F-16 lost over Hormuz to friendly fire",
+    "description": "A USAF F-16 pilot ejected near Oman and was recovered with help from a Saronic Corsair drone boat. CENTCOM's preliminary assessment (Dec 6) cites 'incorrect targeting by another U.S. aircraft' amid IRGC drone and missile threats; Iran's Mehr claimed Iranian air defences.",
+    "category": "military",
+    "source": "CENTCOM via ABC News / Stars and Stripes / Al Jazeera",
+    "data_point": "Pilot rescued"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "day",
+    "title": "Tanker attack wave off UAE begins",
+    "description": "UKMTO reported a tanker hit by an unknown projectile 9 nm east of Fujairah with crew injured, the start of five attacks on tankers at Gulf of Oman anchorages through Dec 6 (UKMTO), at least three off Fujairah. The IRGC Navy said Dec 5 five tankers caught fire on an 'unauthorised' southern route.",
+    "category": "military",
+    "source": "UKMTO via AFP/NST / Argus Media / ABC News",
+    "data_point": "5 attacks Dec 4-6"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "settlement",
+    "title": "Oil and stocks fall on weak jobs, AI selloff",
+    "description": "US payrolls fell 6,000 in November vs +90,000 expected; Brent settled at $91.63 and WTI at $83.15. The S&P 500 fell 1.47% to 7,297.07, ending the week flat.",
+    "category": "economic",
+    "source": "Reuters via Nation Thailand / CNBC",
+    "data_point": "S&P 7,297.07"
   }
 ]
