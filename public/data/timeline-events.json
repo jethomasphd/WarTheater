@@ -11995,5 +11995,86 @@
     "category": "economic",
     "source": "Reuters via Nation Thailand / CNBC",
     "data_point": "S&P 7,297.07"
+  },
+  {
+    "date": "2026-12-05",
+    "time": "day",
+    "title": "Comptroller: war has cost 'about $48 billion'",
+    "description": "Pentagon Comptroller Jules Hurst told the Reagan National Defense Forum the war has cost about $48B, mostly munitions, excluding damage to US bases. The rounded figure is not treated as a new anchor (Nov 13 official: $48.3B).",
+    "category": "economic",
+    "source": "Inside Defense",
+    "data_point": "~$48B"
+  },
+  {
+    "date": "2026-12-05",
+    "time": "day",
+    "title": "IRGC claims capture of US drone boat",
+    "description": "The IRGC Navy claimed it seized a US Saronic Corsair unmanned surface vessel (valued over $1.5M) overnight in Hormuz, allegedly one used in the F-16 pilot search. The US has not confirmed.",
+    "category": "military",
+    "source": "Tasnim / Mehr / WANA / ANI",
+    "data_point": "Unverified claim"
+  },
+  {
+    "date": "2026-12-05",
+    "time": "day",
+    "title": "Araghchi meets Saudi FM in Doha",
+    "description": "Iran's foreign minister met his Saudi counterpart in Doha to discuss the regional conflict, as the Houthi campaign against Saudi Arabia escalated. No outcome was reported.",
+    "category": "diplomatic",
+    "source": "Times of Israel live blog Dec 5",
+    "data_point": "Doha meeting"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "day",
+    "title": "US disables tanker Fogas off Oman",
+    "description": "A US aircraft disabled the Angola-flagged M/T Fogas with precision munitions after it repeatedly evaded US forces after leaving an Iranian port; no crew injuries. CENTCOM's tally: 166 redirected and seven disabled since July.",
+    "category": "military",
+    "source": "CENTCOM via ABC News / Stars and Stripes",
+    "data_point": "166 redirected / 7 disabled"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "day",
+    "title": "Houthi drone hits Riyadh's Al Faisaliah Tower",
+    "description": "A Houthi drone struck Al Faisaliah Tower, causing limited damage, a day after the Houthis warned staff there and at Aramco HQ to leave. The Houthis called it retaliation for Saudi strikes on Sanaa.",
+    "category": "military",
+    "source": "The National / AP/NPR / UPI",
+    "data_point": "No injuries"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "day",
+    "title": "Makin Island ARG arrives in Middle East",
+    "description": "CENTCOM announced the Makin Island ARG with the 13th MEU operating in the region on a scheduled deployment. USNI (Dec 7) places Makin Island and John P. Murtha in the Arabian Sea and shows Boxer ARG moved to the Indian Ocean.",
+    "category": "military",
+    "source": "CENTCOM via Stars and Stripes / USNI Fleet Tracker Dec 7",
+    "data_point": "13th MEU"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "day",
+    "title": "Eisenkot forms government to replace Netanyahu",
+    "description": "Former IDF chief Gadi Eisenkot told President Herzog he has formed a (minority) government; the Knesset has seven days to vote. Netanyahu had pressed for renewed strikes on Iran, while Trump said Israel should not start a fresh conflict with Iran until a new government is in place.",
+    "category": "political",
+    "source": "Washington Post / Irish Times / Axios",
+    "data_point": "Knesset vote within 7 days"
+  },
+  {
+    "date": "2026-12-07",
+    "time": "day",
+    "title": "USNI: 2 CSGs, 1 ARG in CENTCOM",
+    "description": "USNI's Dec 7 tracker places the Bush and Roosevelt CSGs and Makin Island ARG in the Arabian Sea, Boxer ARG in the Indian Ocean, and Anchorage departing Yokosuka. Deployed ships rose to 101, underway to 79.",
+    "category": "military",
+    "source": "USNI Fleet and Marine Tracker Dec 7",
+    "data_point": "101 deployed"
+  },
+  {
+    "date": "2026-12-07",
+    "time": "day",
+    "title": "Iran: US must exit 'quagmire'",
+    "description": "Iran's Foreign Ministry spokesman said the US 'must find a way out' of the quagmire it created, while UKMTO reported another tanker hit in southern Hormuz. Talks remain stalled despite the June memorandum.",
+    "category": "diplomatic",
+    "source": "Al Jazeera live blog Dec 7 / Middle East Eye / ABC News",
+    "data_point": "Talks stalled"
   }
 ]
