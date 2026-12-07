@@ -189,7 +189,12 @@
     "Nov 23",
     "Nov 24",
     "Nov 25",
-    "Nov 27"
+    "Nov 27",
+    "Nov 30",
+    "Dec 1",
+    "Dec 2",
+    "Dec 3",
+    "Dec 4"
   ],
   "contexts": [
     "Pre-war close — baseline",
@@ -381,7 +386,12 @@
     "Day 269 (November 23, Monday) — S&P +4.73% to 7,237.17 (DERIVED), its best day since Apr 2025, on an Nvidia rebound. Brent fell to a three-month low of $89.37; WTI (Jan) $80.17 (-3.24) as Gulf flows recovered.",
     "Day 270 (November 24, Tuesday) — S&P -0.50% to 7,201.09; Dow 50,018.70, its first close above 50,000; Nasdaq 23,733.54 (-1.48%) on a tech selloff (AP). Brent +$2.03 to $91.40; WTI +$1.88 to $82.05 (CNBC).",
     "Day 271 (November 25, Wednesday) — S&P -0.25% to 7,182.78; Dow 50,182.95; Nasdaq 23,585.80. Brent +3.5% to $94.61 and WTI $83.68 (DERIVED). Markets closed Nov 26 for Thanksgiving (Brent settled $96.57 on ICE; no WTI settle).",
-    "Day 273 (November 27, Friday, half-day session to 1 pm ET) — PROVISIONAL: S&P ~+1.6% to ~7,297.7 (quotes 7,284.57-7,304.78; Yahoo Finance live blog), Dow ~50,775, Nasdaq ~24,130, as AI stocks rebounded; energy led sectors. WTI (Jan) $84.91 (+1.23, PROVISIONAL); no confirmed Brent settle at publication. Confirm all closes against AP final."
+    "Day 273 (November 27, Friday, half-day session to 1 pm ET) — FINAL (DERIVED): S&P +1.6% to 7,297.49 (AP: Dec 1 close 7,404.20 less the weekly +106.71; replaces PROVISIONAL ~7,297.7); Dow 50,774.94; Nasdaq 24,129.51 (both derived the same way), as AI stocks rebounded; energy led sectors. Brent (Jan, final settle) $95.44; WTI (Jan) $83.08, replacing the PROVISIONAL $84.91.",
+    "Day 276 (November 30, Monday) — S&P +0.65% to 7,344.73; Dow 50,823.73; Nasdaq 24,479.21, on an oil rebound (XLE +0.9%). The S&P fell 3.1% in November, its worst November since 2008 (Zacks). Brent rolled to the February contract and settled $90.44; WTI (Jan) $82.40 (PROVISIONAL). OPEC+ (Nov 29) deferred 2027 quotas to June.",
+    "Day 277 (December 1, Tuesday) — S&P +0.81% to 7,404.20; Dow 50,935.33 (+0.22%); Nasdaq 24,800.05 (+1.31%) on an Nvidia-led AI rebound; the 10-year yield topped 5%. Brent (Feb) +4.81% to $94.79 and WTI $86.41 after Iran said three tankers struck mines in the Strait (unverified).",
+    "Day 278 (December 2, Wednesday) — PROVISIONAL: S&P ~-0.04% to 7,401.54 (DERIVED from the Dec 3 close of 7,405.98 at +0.06%); Dow and Nasdaq not obtained. Brent $95.33 (+0.57%); WTI $86.99.",
+    "Day 279 (December 3, Thursday) — S&P +0.06% to 7,405.98, flat with chips higher; Dow and Nasdaq not obtained. Brent -2.5% to $92.94; WTI -3.0% to $84.36. Houthi missile debris hit central Riyadh for the first time.",
+    "Day 280 (December 4, Friday) — S&P -1.47% (-108.91) to 7,297.07, flat for the week; Dow 50,760.79 (-0.77%); Nasdaq 24,186.78 (-2.37%). Nvidia fell 7.81% on a filing delay, alongside OpenAI revenue reports and a surprise -6,000 November payrolls print (vs +90,000 expected); the Fed meets Dec 8-9 with a hike priced (CNBC/AP). Brent -1.4% to $91.63; WTI -1.43% to $83.15 after a 3.3M bbl US crude build. A US F-16 was lost to friendly fire near Hormuz. Dec 7 close not available at publication. Sector series (RTX+LMT, XOM+CVX, DAL+UAL) NOT OBTAINED this cycle; HELD null."
   ],
   "datasets": {
     "sp500": {
@@ -576,7 +586,12 @@
         105.21,
         104.68,
         104.42,
-        106.09
+        106.09,
+        106.77,
+        107.64,
+        107.6,
+        107.66,
+        106.08
       ],
       "color": "#ef4444"
     },
@@ -677,6 +692,11 @@
         117.0,
         117.5,
         118.5,
+        null,
+        null,
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -968,6 +988,11 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null
       ],
       "color": "#d4a020"
@@ -1164,10 +1189,15 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null
       ],
       "color": "#7b3fa0"
     }
   },
-  "last_updated": "2026-11-27"
+  "last_updated": "2026-12-07"
 }
