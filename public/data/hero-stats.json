@@ -4382,36 +4382,36 @@
     "iranian_killed": {
       "value": 3636,
       "label": "Iranian killed (cumulative, tracked line)",
-      "note": "HELD (HRANA, through Apr 7)",
-      "tooltip": "HRANA cumulative 3,636 as of Apr 7: 1,701 civilians, 1,221 military, 714 unclassified. No new comprehensive toll located Nov 12-27. The Nov 17 US strike on an IRGC missile site on Qeshm reported no casualties (IRNA: no serious damage). Other series (Foundation of Martyrs 3,468; Iranian Health Ministry 2,362+ civilians) are not merged.",
+      "note": "HELD (HRANA, through Apr 7); no new HRANA/Hengaw/Health Ministry cumulative",
+      "tooltip": "HRANA through Apr 7: 1,701 civilians, 1,221 military, 714 unclassified. No new HRANA, Hengaw or Iranian Health Ministry cumulative found through Dec 7; no Iranian casualties were reported in CENTCOM's Nov 29-Dec 6 maritime actions. Other series (Foundation of Martyrs 3,468; Iranian Health Ministry 2,362+ civilians) are not merged.",
       "color": "var(--strike-iran)"
     },
     "lebanese_killed": {
       "value": 4390,
       "label": "Lebanese killed (cumulative, all)",
-      "note": "HELD — latest MoPH cumulative 4,390 (Nov 5); no newer bulletin located Nov 12-27",
-      "tooltip": "Lebanese Ministry of Public Health cumulative since Mar 2: 4,390 killed and 12,429 wounded (Nov 5 bulletin, via MTV Lebanon / 1news.az). No newer MoPH bulletin found for Nov 12-27, and no strike-level Israeli-Lebanon data obtained this cycle (sourcing gap). MoPH total since Oct 2023: almost 9,000.",
+      "note": "HELD — latest MoPH cumulative 4,390 (Nov 5); no newer bulletin found through Dec 7",
+      "tooltip": "Lebanese MoPH Emergency Operations Center, Mar 2 - Nov 5: 4,390 killed and 12,429 wounded (MTV Lebanon / APA). No newer MoPH bulletin found through Dec 7 (sourcing gap). MoPH total since Oct 2023: almost 9,000.",
       "color": "var(--hezbollah)"
     },
     "displaced": {
       "value": 1200000,
       "label": "Displaced (cumulative)",
-      "note": "HELD — no new UNHCR/IOM Lebanon figure",
-      "tooltip": "Carried forward; Lebanon-weighted. No new UNHCR/IOM Lebanon figure located Nov 12-27. Iran's up to ~3.2M IDPs (UNHCR, Mar 12) are tracked separately. Latest Lebanon IOM DTM round (118, Oct 1): 329,686 internally displaced, 877,203 returned. Yemen is a separate theater and is not added.",
+      "note": "HELD — Yemen displacement (370,000 per Al Jazeera Dec 1; 429,000 in four months per The New Arab Dec 3) is a separate Yemen-war figure and NOT merged",
+      "tooltip": "Lebanon-weighted; UNHCR/IOM. Carried forward; no new UNHCR/IOM Lebanon figure. Latest Lebanon IOM DTM round (118, Oct 1): 329,686 internally displaced, 877,203 returned. Iran's up to ~3.2M IDPs (UNHCR, Mar 12) are tracked separately; Yemen is a separate theater and is not added.",
       "color": "var(--humanitarian)"
     },
     "flights_cancelled": {
       "value": 8000,
       "label": "Flights cancelled (cumulative)",
-      "note": "HELD",
-      "tooltip": "Carried forward; no new cumulative Cirium or FlightAware aggregate. Reuters (Nov 25): Houthi attacks have caused cancellation of most international flights to Riyadh (no count given). The Houthis struck Riyadh's financial district on Nov 19 and Nov 24 and claimed an attack on King Khalid International Airport on Nov 18 (unconfirmed). The cumulative is likely understated.",
+      "note": "HELD — likely undercount (Riyadh international cancellations uncounted)",
+      "tooltip": "Aggregate regional cancellations, carried forward; no new Cirium or FlightAware aggregate. Al Jazeera (Dec 1) reports Houthi attacks have caused cancellation of 'most international flights to Riyadh', but no count was found. The Houthis hit central Riyadh (Dec 3) and Al Faisaliah Tower (Dec 6) and claimed King Khalid International Airport (Dec 3, unverified). The cumulative is likely understated.",
       "color": "var(--text-secondary)"
     },
     "children_killed": {
       "value": 379,
       "label": "Children killed (cumulative, tracked)",
-      "note": "HELD",
-      "tooltip": "Carried forward; no new verified cumulative figure (UNICEF or other). The Yemen theater is not added (e.g., a Nov 20 coalition strike on a civilian boat killed 19 including 8 children, per Houthi sources, unverified).",
+      "note": "HELD — no new source",
+      "tooltip": "Prior composite, unchanged; no new verified cumulative figure (UNICEF or other). The Yemen theater is not added.",
       "color": "var(--civilian)"
     }
   }
