@@ -272,7 +272,17 @@
     "Day 270",
     "Day 271",
     "Day 272",
-    "Day 273"
+    "Day 273",
+    "Day 274",
+    "Day 275",
+    "Day 276",
+    "Day 277",
+    "Day 278",
+    "Day 279",
+    "Day 280",
+    "Day 281",
+    "Day 282",
+    "Day 283"
   ],
   "daily_cost_millions": [
     3000,
@@ -534,6 +544,16 @@
     43,
     43,
     39,
+    43,
+    43,
+    43,
+    43,
+    43,
+    43,
+    43,
+    43,
+    43,
+    43,
     43,
     43,
     43,
@@ -822,7 +842,17 @@
     "Day 270 (November 24, Tuesday) — Trump said the war is funded through roughly the end of January (NY Post via TNND). Treasury sanctioned 22 shadow-banking entities.",
     "Day 271 (November 25, Wednesday) — No new official cost figure.",
     "Day 272 (November 26, Thursday) — Thanksgiving. US aircraft disabled M/V Pacific Archer (blockade tally 158 redirected / 6 disabled).",
-    "Day 273 (November 27, Friday) — Recalibrated official-anchored cumulative: ~$48.9B ($48.3B as of Nov 13 + 14 days at the latest official run-rate of ~$43M/day, i.e. $1.2B between Oct 16 and Nov 13). Senate Democrats (Van Hollen, Bennet, Sanders, Duckworth) seek restrictions on offensive Iran operations in any stopgap ahead of the Dec 11 funding deadline; no new supplemental request located. TANKER TRANSITS: series HELD at the Nov 8 value of 14 (source methodology unknown); new non-comparable points NOT appended: IMF PortWatch (all commercial types) 7-day average 3/day to Nov 22 vs pre-war 85; UKMTO traffic 65% below pre-war (Nov 21); FT via Kayhan 263 ships in the week to Nov 18 (~37/day, conflicts with PortWatch); JMIC ~171 vessels anchored off Fujairah/Khor Fakkan (Nov 26)."
+    "Day 273 (November 27, Friday) — Recalibrated official-anchored cumulative: ~$48.9B ($48.3B as of Nov 13 + 14 days at the latest official run-rate of ~$43M/day, i.e. $1.2B between Oct 16 and Nov 13). Senate Democrats (Van Hollen, Bennet, Sanders, Duckworth) seek restrictions on offensive Iran operations in any stopgap ahead of the Dec 11 funding deadline; no new supplemental request located. TANKER TRANSITS: series HELD at the Nov 8 value of 14 (source methodology unknown); new non-comparable points NOT appended: IMF PortWatch (all commercial types) 7-day average 3/day to Nov 22 vs pre-war 85; UKMTO traffic 65% below pre-war (Nov 21); FT via Kayhan 263 ships in the week to Nov 18 (~37/day, conflicts with PortWatch); JMIC ~171 vessels anchored off Fujairah/Khor Fakkan (Nov 26).",
+    "Day 274 (November 28, Saturday) — Cumulative ~$48.94B (official-anchored extrapolation from Nov 13 $48.3B at the latest official run-rate (~$43M/day)).",
+    "Day 275 (November 29, Sunday) — Cumulative ~$48.99B. US forces destroyed an IRGC mine-laying sea drone in Hormuz. OPEC+ deferred 2027 quotas to June.",
+    "Day 276 (November 30, Monday) — Cumulative ~$49.03B. George Washington CSG left for the Western Pacific, leaving two carriers in CENTCOM.",
+    "Day 277 (December 1, Tuesday) — Cumulative ~$49.07B. Sens. Kaine, Duckworth and Merkley announced a stopgap amendment barring DoD funds for military action against Iran without congressional authorization, ahead of the Dec 11 shutdown deadline.",
+    "Day 278 (December 2, Wednesday) — Cumulative ~$49.11B.",
+    "Day 279 (December 3, Thursday) — Cumulative ~$49.16B. CENTCOM: 163 vessels turned back by the blockade; second IRGC mine-laying USV destroyed.",
+    "Day 280 (December 4, Friday) — Cumulative ~$49.20B. A USAF F-16 was lost to friendly fire near Hormuz (replacement cost not yet reflected in any official figure). Tasnim, citing the NYT: at least 69 US drones lost, $1.2B to over $2B (context only, not merged).",
+    "Day 281 (December 5, Saturday) — Cumulative ~$49.24B. Pentagon Comptroller Jules Hurst told the Reagan National Defense Forum the war has cost 'about $48 billion to date, most of it for munitions', excluding damage to US bases (Inside Defense). This is a rounded figure below the $48.3B Nov 13 anchor and is NOT used as a new anchor; it sits about $1.2B below the modeled cumulative (DISCREPANCY flagged for the next precise release).",
+    "Day 282 (December 6, Sunday) — Cumulative ~$49.29B. US aircraft disabled M/T Fogas (blockade 166 redirected / 7 disabled since July). Makin Island ARG announced in the Middle East.",
+    "Day 283 (December 7, Monday) — Cumulative ~$49.33B ($48.3B as of Nov 13 + 24 days x ~$43M/day; run-rate = ($48.3B - $47.1B) / 28 days = $42.9M/day). No new precise official anchor; Hurst's Dec 5 'about $48B' logged as context only. Context only, never merged: blockade enforcement costs $32.5M/day (Pentagon testimony, AP Nov 20); NBC July internal estimate $80-100B; Tasnim/NYT drone losses $1.2B to over $2B. TANKER TRANSITS: series HELD at the Nov 8 value of 14; no new PortWatch/Kpler daily figure obtained. Non-comparable context NOT appended: CENTCOM (Dec 4) says 4,000+ commercial vessels carrying 2B+ barrels have transited under US protection 'in recent months'; tanker capacity entering the Gulf fell 40% (Nation Thailand, Dec 2); Vortexa Gulf loadings 18.4M b/d Nov 1-25 vs 19.4M in October."
   ],
   "median_home_price_millions": 0.42,
   "tanker_transits": {
@@ -1164,7 +1194,7 @@
     ],
     "prewar_daily": 50
   },
-  "last_updated": "2026-11-27",
+  "last_updated": "2026-12-07",
   "legacy_daily_cost_millions": [
     3000,
     2600,
@@ -1438,6 +1468,16 @@
     500,
     500,
     500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
     500
   ],
   "official_anchors": [
@@ -1484,5 +1524,5 @@
       "source": "Pentagon deputy comptroller Arthur Miller, Senate testimony Nov 19: 'As of Nov 13, it was $48.3 billion'"
     }
   ],
-  "cost_methodology": "OFFICIAL-ANCHORED (recalibrated 2026-11-27). Daily values are scaled so the cumulative total passes exactly through each official disclosure listed in official_anchors (Pentagon/comptroller figures only; CSIS's independent $16.5B through Day 12 is not used as an anchor). Within each segment the dollars are distributed in proportion to the legacy modeled series (legacy_daily_cost_millions), preserving the shape of combat surges and ceasefire lulls. After the latest anchor (Day 259), the most recent official run-rate ($43M/day = $1.2B over 28 days) is carried forward until the next disclosure. Cumulative at Day 273: $48.9B. Official figures cover munitions, operations and equipment replacement and EXCLUDE damage to US bases, a future supplemental, interest and economy-wide costs (Moody's: $132B+ consumer/taxpayer; Brown Watson Institute fuel-cost tracker). CBO's independent $38.1B through Aug 1 is consistent with the Pentagon path. The legacy model (flat $500M/day from Day 130, set during the July strike campaign) reached $157.6B and is retained only for audit."
+  "cost_methodology": "OFFICIAL-ANCHORED (recalibrated 2026-11-27). Daily values are scaled so the cumulative total passes exactly through each official disclosure listed in official_anchors (Pentagon/comptroller figures only; CSIS's independent $16.5B through Day 12 is not used as an anchor). Within each segment the dollars are distributed in proportion to the legacy modeled series (legacy_daily_cost_millions), preserving the shape of combat surges and ceasefire lulls. After the latest anchor (Day 259), the most recent official run-rate ($43M/day = $1.2B over 28 days) is carried forward until the next disclosure. Cumulative at Day 283: $49.3B (Dec 7 update: run-rate carried forward; Comptroller Hurst's rounded Dec 5 'about $48 billion' is not treated as an anchor). Official figures cover munitions, operations and equipment replacement and EXCLUDE damage to US bases, a future supplemental, interest and economy-wide costs (Moody's: $132B+ consumer/taxpayer; Brown Watson Institute fuel-cost tracker). CBO's independent $38.1B through Aug 1 is consistent with the Pentagon path. The legacy model (flat $500M/day from Day 130, set during the July strike campaign) reached $157.6B and is retained only for audit."
 }
