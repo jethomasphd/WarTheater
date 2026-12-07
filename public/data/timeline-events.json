@@ -11887,5 +11887,50 @@
     "category": "economic",
     "source": "Yahoo Finance / AP / Reuters",
     "data_point": "S&P ~7,298 (prov.)"
+  },
+  {
+    "date": "2026-11-29",
+    "time": "day",
+    "title": "OPEC+ defers 2027 quotas to June",
+    "description": "The 42nd OPEC and non-OPEC Ministerial Meeting endorsed a maximum sustainable capacity assessment as the reference for 2027 baselines but set no new production levels. The decision was pushed to the 43rd meeting on June 6, 2027; existing targets remain in place.",
+    "category": "economic",
+    "source": "OPEC statement via DD India / Oil & Gas Middle East / Traders Agency",
+    "data_point": "2027 quotas deferred"
+  },
+  {
+    "date": "2026-11-29",
+    "time": "day",
+    "title": "CENTCOM destroys IRGC mine-laying sea drone",
+    "description": "US forces eliminated an IRGC unmanned surface vessel attempting to lay mines in the Strait of Hormuz. It was the first of two such engagements in five days.",
+    "category": "military",
+    "source": "CENTCOM via Maritime Executive / Wisevoter",
+    "data_point": "1st mine-laying USV"
+  },
+  {
+    "date": "2026-11-30",
+    "time": "day",
+    "title": "George Washington CSG leaves for Western Pacific",
+    "description": "USNI reported the George Washington CSG in the South China Sea after transiting the Singapore Strait on Nov 29, leaving two carriers (Bush, Roosevelt) in the Middle East. By Dec 7 it was in the Philippine Sea.",
+    "category": "military",
+    "source": "USNI News Nov 30 / USNI Fleet Tracker Dec 7",
+    "data_point": "2 carriers in CENTCOM"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "settlement",
+    "title": "Oil jumps ~5% on Iranian mine claims",
+    "description": "Brent (Feb) settled at $94.79 (+4.81%) and WTI at $86.41 after Iran said three tankers struck mines in the Strait. The IRGC Navy also announced plans to counter the US blockade with military and non-military measures.",
+    "category": "economic",
+    "source": "Reuters via Nation Thailand / TradingKey",
+    "data_point": "Brent $94.79"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "day",
+    "title": "Senators move to cut off Iran war funding",
+    "description": "Sens. Kaine, Duckworth and Merkley announced an amendment to the stopgap funding bill barring DoD funds for military action against Iran without congressional authorization, with exemptions for self-defense, intelligence, non-operational support to partners and evacuations. Congress faces a Dec 11 shutdown deadline, giving Senate Democrats leverage.",
+    "category": "political",
+    "source": "Stars and Stripes Dec 7 / Kaine office statement Dec 1 / Tasnim (citing draft proposal)",
+    "data_point": "Dec 11 deadline"
   }
 ]
