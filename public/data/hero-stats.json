@@ -4,44 +4,44 @@
   "timestamp_label": "LAST UPDATED: NOV 27, 2026 14:21 ET",
   "cost": {
     "brent": {
-      "price": 96.57,
+      "price": 91.63,
       "label": "Brent Crude ($/bbl)",
-      "change": "+2.07% Nov 26 settle (Jan contract); +25.57 (+36.0%) vs pre-war $71.00",
-      "tooltip": "ICE Brent January 2027 (LCOF7) settled $96.57 on Thu Nov 26 (+$1.96; Reuters), up for a third session after Houthi strikes on Ras Tanura (Nov 25) and the Jazan refinery (Nov 26). Nov 27 had no confirmed settle at publication (Reuters intraday ~$95.20 at 10:16 ET; AP quoted $97.62 earlier). Brent fell from $95.82 (Nov 12) to a three-month low of $89.37 (Nov 23) on recovering Gulf flows, then gained ~8% in three sessions. The January contract expires Nov 30; the next cycle rolls to the next front month. OPEC+ meets Nov 29."
+      "change": "-1.4% Dec 4 settle (Feb '27 contract); +20.63 (+29.1%) vs pre-war $71.00",
+      "tooltip": "ICE Brent front-month settle, Fri Dec 4, 2026: $91.63 (Feb 2027 contract after the January contract expired Nov 30). Down 1.4% on the day after a surprise -6,000 US payrolls print and a 3.3M bbl US crude build. Versus the dashboard's $96.57 (Jan, Nov 26) the move is -4.94, but that spans the contract roll; like-for-like the February contract rose +0.79 (+0.9%) from $90.84 on Nov 27. Brent jumped 4.81% to $94.79 on Dec 1 on Iranian claims that three tankers struck mines, and fell nearly 19% in November. No Dec 7 settle at publication. Source: Reuters via Nation Thailand; Investing.com."
     },
     "wti": {
-      "price": 84.91,
+      "price": 83.15,
       "label": "WTI Crude ($/bbl)",
-      "change": "+1.47% Nov 27 settle (Jan contract, PROVISIONAL); +18.41 (+27.7%) vs pre-war $66.50",
-      "tooltip": "PROVISIONAL. NYMEX WTI January 2027 (CLF27) settle Nov 27 reported as $84.91 (+$1.23) by Commodity Board (single low-tier source); AP quoted US crude at $86.05 (+2.83%) intraday Friday. No WTI settle Nov 26 (Thanksgiving). Front month rolled from December (CLZ26, expired Nov 20 at $83.98) to January; Jan settled $80.17 on Nov 23, the window low."
+      "change": "-1.43% Dec 4 settle (Jan '27 contract); +16.65 (+25.0%) vs pre-war $66.50",
+      "tooltip": "NYMEX WTI January 2027 settle, Dec 4, 2026: $83.15, down $1.21 (-1.43%). The dashboard's Nov 27 value ($84.91, PROVISIONAL) was wrong: the final Nov 27 January settle was $83.08, so the true weekly change is +0.07. No Dec 7 settle at publication. Source: Reuters via Nation Thailand."
     },
     "gas": {
-      "price": 3.59,
+      "price": 3.47,
       "label": "US Avg Gas ($/gal)",
-      "change": "-0.36 vs Nov 11 ($3.94); +0.60 (+20.1%) vs pre-war $2.99",
-      "tooltip": "AAA national average regular $3.5866 on Nov 25; AAA published no Fuel Report on Thanksgiving Nov 26. CNN's review of AAA data: the national average fell 56 cents in the first 24 days of November, the most on record; the Thanksgiving record is $3.58-3.59 (2022). Series: Nov 12 $3.9081; Nov 19 $3.7212; Nov 20 $3.69; Nov 23 $3.6366; Nov 24 $3.62; one month earlier (Oct 19) $4.2953."
+      "change": "-0.12 vs Nov 25 ($3.59); +0.48 (+16.1%) vs pre-war $2.99",
+      "tooltip": "AAA national average regular, Dec 7, 2026 ($3.47), down 3 cents from Nov 30. Still +$0.48 vs pre-war $2.99. November 2026 averaged $3.82, the highest November on record (AAA). Diesel $5.46 vs $3.69 a year ago. Series: Nov 28 $3.53; Nov 30 $3.51; Dec 1 $3.4889; Dec 3 $3.5028; Dec 7 $3.47."
     },
     "sp500": {
-      "value": 7297.7,
+      "value": 7297.07,
       "label": "S&P 500",
-      "change": "+1.6% Nov 27 (PROVISIONAL); +418.82 (+6.1%) vs pre-war 6,878.88",
-      "tooltip": "Half-day session Nov 27 (1 pm ET close). PROVISIONAL: Yahoo Finance live blog shows the S&P 500 +1.6%; quotes ranged 7,284.57 to 7,304.78 - confirm against AP final. The index entered a correction Nov 20 (6,910.39, -11.6% from the Oct 6 record 7,818.93) after seven straight losses on an AI/chip selloff (Nvidia -14% that day), not the war; Nov 23 +4.73% was its best day since April 2025. The Dow closed above 50,000 for the first time Nov 24."
+      "change": "-1.47% Dec 4; flat on the week; +418.19 (+6.1%) vs pre-war 6,878.88",
+      "tooltip": "Close Fri Dec 4, 2026: 7,297.07 (-108.91, -1.47%), on an Nvidia filing delay (-7.81%) and OpenAI revenue reports plus a -6,000 payrolls print. Flat for the week (-0.42 pts vs the corrected Nov 27 close of 7,297.49; the provisional 7,297.7 is superseded). The S&P fell 3.1% in November, its worst November since 2008. The Fed meets Dec 8-9 with a hike priced. No Dec 7 close available at publication. Source: CNBC, AP."
     },
     "daily_cost": {
       "value": 43,
       "unit": "M",
       "label": "Daily War Cost ($M/day)",
-      "change": "RECALIBRATED from $500M",
-      "tooltip": "Current run-rate implied by the two most recent Pentagon disclosures: $47.1B through Oct 16 (ABC News) to $48.3B as of Nov 13 (deputy comptroller Arthur Miller, Senate testimony Nov 19) = $1.2B over 28 days, about $43M/day. Reflects the current blockade-and-standby posture with occasional limited strikes; it would rise sharply if a strike campaign resumes (the July strike campaign ran at roughly $250M/day on the official path). The legacy $500M/day figure was set during the July campaign and carried forward unchanged, overstating the cost by about $40B; it is retired.",
-      "note": "Official run-rate, Oct 16-Nov 13 (Pentagon). Replaces the legacy $500M/day model."
+      "change": "HELD — no new official anchor",
+      "tooltip": "Official-anchored run-rate: ($48.3B Nov 13 - $47.1B Oct 16) / 28 days = $42.9M/day (deputy comptroller Arthur Miller, Senate testimony Nov 19; ABC News). Reflects the current blockade-and-standby posture with maritime engagements; it would rise sharply if a strike campaign resumes (the July strike campaign ran at roughly $250M/day on the official path). The legacy $500M/day model is retired.",
+      "note": "HELD. Pentagon Comptroller Jules Hurst said Dec 5 the war has cost 'about $48 billion' (Inside Defense). This is a rounded figure below the $48.3B Nov 13 anchor and is NOT used as a new anchor."
     },
     "total_cost": {
-      "value": 48.9,
+      "value": 49.3,
       "unit": "B",
       "label": "Cumulative Cost ($B)",
-      "change": "RECALIBRATED from $88.8B",
-      "tooltip": "Official-anchored: $48.3B as of Nov 13 (Pentagon) + 14 days at ~$43M/day = ~$48.9B at Day 273. The daily series passes through every Pentagon disclosure: $11.3B (Day 6), $25B (Apr 29), $29B (May 12), $37.5B (Jul 21), $43.6B (Sep 3), $47.1B (Oct 16), $48.3B (Nov 13); CBO's independent $38.1B through Aug 1 is consistent. Covers munitions, operations and equipment replacement; EXCLUDES damage to US bases, any future supplemental and economy-wide costs (Moody's: $132B+ to US consumers and taxpayers).",
-      "note": "Pentagon anchor $48.3B (Nov 13) + run-rate. Excludes base repair and economy-wide costs. Legacy model ($88.8B) retired."
+      "change": "+0.4 vs Day 273 ($48.9B); run-rate extrapolation",
+      "tooltip": "Modeled: $48.3B (Nov 13, deputy comptroller Arthur Miller) + 24 days x $42.9M = $49.33B through Dec 7. The daily series passes through every Pentagon disclosure: $11.3B (Day 6), $25B (Apr 29), $29B (May 12), $37.5B (Jul 21), $43.6B (Sep 3), $47.1B (Oct 16), $48.3B (Nov 13). Covers munitions, operations and equipment replacement; EXCLUDES damage to US bases, any future supplemental and economy-wide costs (Moody's: $132B+ to US consumers and taxpayers).",
+      "note": "Hurst's Dec 5 'about $48B' is about $1.2B below this model (rounded figure; flagged as a discrepancy, not an anchor). Excludes base repair and economy-wide costs."
     }
   },
   "history": [
