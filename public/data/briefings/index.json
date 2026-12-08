@@ -817,5 +817,12 @@
         "label": "NOVEMBER 27, 2026 — DAY 273",
         "headline": "US strikes Qeshm; Kuwait says Iranian drones killed 2 Italians; Houthis hit Ras Tanura; war cost recalibrated to $48.9B",
         "file": "data/briefings/day-273.html"
+    },
+    {
+        "day": 283,
+        "date": "2026-12-07",
+        "label": "DECEMBER 7, 2026 — DAY 283",
+        "headline": "US F-16 lost to friendly fire; tanker Fogas disabled; Hormuz tanker attacks surge; Houthis hit Riyadh towers",
+        "file": "data/briefings/day-283.html"
     }
 ]

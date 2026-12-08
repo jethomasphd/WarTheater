@@ -1,11 +1,11 @@
 {
   "conflicts": [
     {
-      "label": "Iran 2026 (Day 273)",
+      "label": "Iran 2026 (Day 283)",
       "targets_struck": 35914,
       "us_kia": 23,
-      "daily_cost_millions": 179,
-      "note": "Operation Epic Fury / 2026 Iran war — Day 273 (November 27, 2026). The 'effectively over' framing of Nov 9-11 did not hold: Iranian drones struck at US radar and Patriot sites in Bahrain and Kuwait (Nov 13-22), the US hit an IRGC missile site on Qeshm (Nov 17), and Kuwait blamed Iran for drone debris that killed two Italians on Nov 26 (Iran denies). Two carriers in theater (Bush, Roosevelt) after George Washington's exit. Targets struck held (no new CENTCOM/JINSA cumulative); US deaths per DCAS (23, all causes). Daily cost is the full-conflict average on the official-anchored path ($48.9B / 273 days = ~$179M/day), comparable to the other rows' full-conflict averages; the current run-rate is ~$43M/day (Pentagon, Oct 16-Nov 13)."
+      "daily_cost_millions": 174,
+      "note": "Operation Epic Fury / 2026 Iran war — Day 283 (December 7, 2026). The war has become a maritime and proxy contest: every confirmed US kinetic action Nov 28-Dec 7 was at sea (two IRGC mine-laying drones destroyed, the blockade runner M/T Fogas disabled), while Iran's pressure ran through a tanker attack wave off the UAE and Oman and the Houthis hit Riyadh office towers. A US F-16 was lost to friendly fire near Hormuz (Dec 4; pilot rescued). Two carriers in theater (Bush, Roosevelt) plus the Makin Island ARG. Targets struck held (no new CENTCOM/JINSA cumulative); US deaths per DCAS (23, all causes). Daily cost is the full-conflict average on the official-anchored path ($49.33B / 283 days = ~$174M/day), comparable to the other rows' full-conflict averages; the current run-rate is ~$43M/day (Pentagon, Oct 16-Nov 13). Comptroller Hurst's rounded Dec 5 'about $48 billion' is not used as an anchor."
     },
     {
       "label": "Iraq 2003 (43-day major combat phase)",
@@ -37,5 +37,5 @@
     }
   ],
   "sources": "Comparison conflicts use FULL-CONFLICT TOTALS (not Day-21 snapshots). Sources: CRS R44116 (Iraq), RL33110 (Gulf War), R41725 (Libya), RL30374 (Kosovo). Costs inflation-adjusted to 2026 dollars using BLS CPI-U. APPROXIMATIONS: Sortie-counts vs. distinct-target-counts are not always cleanly separable in DoD records; figures cited are best-available open-source estimates and should be read as orders of magnitude. Iraq 2003 cost row reflects ~43-day major combat phase only — full OIF 2003-2011 totals are materially higher (~$815B nominal). Libya 2011 'targets_struck' reflects US strike contribution only (NATO total sorties ~26,500). Iran 2026 row is current state at Day 273 (in progress) and will be updated daily until ceasefire is formalized.",
-  "last_updated": "2026-11-27"
+  "last_updated": "2026-12-07"
 }

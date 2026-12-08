@@ -11887,5 +11887,194 @@
     "category": "economic",
     "source": "Yahoo Finance / AP / Reuters",
     "data_point": "S&P ~7,298 (prov.)"
+  },
+  {
+    "date": "2026-11-29",
+    "time": "day",
+    "title": "OPEC+ defers 2027 quotas to June",
+    "description": "The 42nd OPEC and non-OPEC Ministerial Meeting endorsed a maximum sustainable capacity assessment as the reference for 2027 baselines but set no new production levels. The decision was pushed to the 43rd meeting on June 6, 2027; existing targets remain in place.",
+    "category": "economic",
+    "source": "OPEC statement via DD India / Oil & Gas Middle East / Traders Agency",
+    "data_point": "2027 quotas deferred"
+  },
+  {
+    "date": "2026-11-29",
+    "time": "day",
+    "title": "CENTCOM destroys IRGC mine-laying sea drone",
+    "description": "US forces eliminated an IRGC unmanned surface vessel attempting to lay mines in the Strait of Hormuz. It was the first of two such engagements in five days.",
+    "category": "military",
+    "source": "CENTCOM via Maritime Executive / Wisevoter",
+    "data_point": "1st mine-laying USV"
+  },
+  {
+    "date": "2026-11-30",
+    "time": "day",
+    "title": "George Washington CSG leaves for Western Pacific",
+    "description": "USNI reported the George Washington CSG in the South China Sea after transiting the Singapore Strait on Nov 29, leaving two carriers (Bush, Roosevelt) in the Middle East. By Dec 7 it was in the Philippine Sea.",
+    "category": "military",
+    "source": "USNI News Nov 30 / USNI Fleet Tracker Dec 7",
+    "data_point": "2 carriers in CENTCOM"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "settlement",
+    "title": "Oil jumps ~5% on Iranian mine claims",
+    "description": "Brent (Feb) settled at $94.79 (+4.81%) and WTI at $86.41 after Iran said three tankers struck mines in the Strait. The IRGC Navy also announced plans to counter the US blockade with military and non-military measures.",
+    "category": "economic",
+    "source": "Reuters via Nation Thailand / TradingKey",
+    "data_point": "Brent $94.79"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "day",
+    "title": "Senators move to cut off Iran war funding",
+    "description": "Sens. Kaine, Duckworth and Merkley announced an amendment to the stopgap funding bill barring DoD funds for military action against Iran without congressional authorization, with exemptions for self-defense, intelligence, non-operational support to partners and evacuations. Congress faces a Dec 11 shutdown deadline, giving Senate Democrats leverage.",
+    "category": "political",
+    "source": "Stars and Stripes Dec 7 / Kaine office statement Dec 1 / Tasnim (citing draft proposal)",
+    "data_point": "Dec 11 deadline"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "day",
+    "title": "Houthi missile debris hits central Riyadh",
+    "description": "Debris from an intercepted Houthi cruise missile struck the Taawanyah Tower, wounding four (two Saudis, two Egyptians), the first Houthi hit on central Riyadh. The Houthis claimed four attacks that day, including King Khalid airport and an East-West Pipeline pumping station.",
+    "category": "military",
+    "source": "Al Jazeera / The New Arab",
+    "data_point": "4 wounded"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "day",
+    "title": "Syria's navy chief killed at Saudi naval base",
+    "description": "Brig. Gen. Mohammad al-Saud and three other Syrian officers were killed at a Saudi naval base; AP and Reuters sources blamed a Houthi strike. Saudi and Syrian defence ministries called it a training accident and opened a joint investigation.",
+    "category": "military",
+    "source": "AP via CTV/NBC / Reuters via ynetnews / Jerusalem Post",
+    "data_point": "4 Syrian officers killed"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "day",
+    "title": "CENTCOM: 163 ships turned back by blockade",
+    "description": "CENTCOM said the 'ironclad' blockade had turned around 163 commercial vessels, releasing imagery of USS Donald Cook and USS Wayne E. Meyer on patrol. It covers all commercial vessels entering or leaving Iranian ports.",
+    "category": "military",
+    "source": "CENTCOM via Iran International",
+    "data_point": "163 redirected"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "day",
+    "title": "Second IRGC mine-laying drone destroyed",
+    "description": "A US aircraft destroyed an IRGC sea drone launched from Iran's central coast to lay mines in Hormuz, announced Dec 4. CENTCOM said lanes remain mine-free and over 4,000 ships carrying over 2 billion barrels have transited under US protection.",
+    "category": "military",
+    "source": "CENTCOM via Shafaq News / The National Desk / gCaptain",
+    "data_point": "2nd mine-laying USV"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "day",
+    "title": "US F-16 lost over Hormuz to friendly fire",
+    "description": "A USAF F-16 pilot ejected near Oman and was recovered with help from a Saronic Corsair drone boat. CENTCOM's preliminary assessment (Dec 6) cites 'incorrect targeting by another U.S. aircraft' amid IRGC drone and missile threats; Iran's Mehr claimed Iranian air defences.",
+    "category": "military",
+    "source": "CENTCOM via ABC News / Stars and Stripes / Al Jazeera",
+    "data_point": "Pilot rescued"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "day",
+    "title": "Tanker attack wave off UAE begins",
+    "description": "UKMTO reported a tanker hit by an unknown projectile 9 nm east of Fujairah with crew injured, the start of five attacks on tankers at Gulf of Oman anchorages through Dec 6 (UKMTO), at least three off Fujairah. The IRGC Navy said Dec 5 five tankers caught fire on an 'unauthorised' southern route.",
+    "category": "military",
+    "source": "UKMTO via AFP/NST / Argus Media / ABC News",
+    "data_point": "5 attacks Dec 4-6"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "settlement",
+    "title": "Oil and stocks fall on weak jobs, AI selloff",
+    "description": "US payrolls fell 6,000 in November vs +90,000 expected; Brent settled at $91.63 and WTI at $83.15. The S&P 500 fell 1.47% to 7,297.07, ending the week flat.",
+    "category": "economic",
+    "source": "Reuters via Nation Thailand / CNBC",
+    "data_point": "S&P 7,297.07"
+  },
+  {
+    "date": "2026-12-05",
+    "time": "day",
+    "title": "Comptroller: war has cost 'about $48 billion'",
+    "description": "Pentagon Comptroller Jules Hurst told the Reagan National Defense Forum the war has cost about $48B, mostly munitions, excluding damage to US bases. The rounded figure is not treated as a new anchor (Nov 13 official: $48.3B).",
+    "category": "economic",
+    "source": "Inside Defense",
+    "data_point": "~$48B"
+  },
+  {
+    "date": "2026-12-05",
+    "time": "day",
+    "title": "IRGC claims capture of US drone boat",
+    "description": "The IRGC Navy claimed it seized a US Saronic Corsair unmanned surface vessel (valued over $1.5M) overnight in Hormuz, allegedly one used in the F-16 pilot search. The US has not confirmed.",
+    "category": "military",
+    "source": "Tasnim / Mehr / WANA / ANI",
+    "data_point": "Unverified claim"
+  },
+  {
+    "date": "2026-12-05",
+    "time": "day",
+    "title": "Araghchi meets Saudi FM in Doha",
+    "description": "Iran's foreign minister met his Saudi counterpart in Doha to discuss the regional conflict, as the Houthi campaign against Saudi Arabia escalated. No outcome was reported.",
+    "category": "diplomatic",
+    "source": "Times of Israel live blog Dec 5",
+    "data_point": "Doha meeting"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "day",
+    "title": "US disables tanker Fogas off Oman",
+    "description": "A US aircraft disabled the Angola-flagged M/T Fogas with precision munitions after it repeatedly evaded US forces after leaving an Iranian port; no crew injuries. CENTCOM's tally: 166 redirected and seven disabled since July.",
+    "category": "military",
+    "source": "CENTCOM via ABC News / Stars and Stripes",
+    "data_point": "166 redirected / 7 disabled"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "day",
+    "title": "Houthi drone hits Riyadh's Al Faisaliah Tower",
+    "description": "A Houthi drone struck Al Faisaliah Tower, causing limited damage, a day after the Houthis warned staff there and at Aramco HQ to leave. The Houthis called it retaliation for Saudi strikes on Sanaa.",
+    "category": "military",
+    "source": "The National / AP/NPR / UPI",
+    "data_point": "No injuries"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "day",
+    "title": "Makin Island ARG arrives in Middle East",
+    "description": "CENTCOM announced the Makin Island ARG with the 13th MEU operating in the region on a scheduled deployment. USNI (Dec 7) places Makin Island and John P. Murtha in the Arabian Sea and shows Boxer ARG moved to the Indian Ocean.",
+    "category": "military",
+    "source": "CENTCOM via Stars and Stripes / USNI Fleet Tracker Dec 7",
+    "data_point": "13th MEU"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "day",
+    "title": "Eisenkot forms government to replace Netanyahu",
+    "description": "Former IDF chief Gadi Eisenkot told President Herzog he has formed a (minority) government; the Knesset has seven days to vote. Netanyahu had pressed for renewed strikes on Iran, while Trump said Israel should not start a fresh conflict with Iran until a new government is in place.",
+    "category": "political",
+    "source": "Washington Post / Irish Times / Axios",
+    "data_point": "Knesset vote within 7 days"
+  },
+  {
+    "date": "2026-12-07",
+    "time": "day",
+    "title": "USNI: 2 CSGs, 1 ARG in CENTCOM",
+    "description": "USNI's Dec 7 tracker places the Bush and Roosevelt CSGs and Makin Island ARG in the Arabian Sea, Boxer ARG in the Indian Ocean, and Anchorage departing Yokosuka. Deployed ships rose to 101, underway to 79.",
+    "category": "military",
+    "source": "USNI Fleet and Marine Tracker Dec 7",
+    "data_point": "101 deployed"
+  },
+  {
+    "date": "2026-12-07",
+    "time": "day",
+    "title": "Iran: US must exit 'quagmire'",
+    "description": "Iran's Foreign Ministry spokesman said the US 'must find a way out' of the quagmire it created, while UKMTO reported another tanker hit in southern Hormuz. Talks remain stalled despite the June memorandum.",
+    "category": "diplomatic",
+    "source": "Al Jazeera live blog Dec 7 / Middle East Eye / ABC News",
+    "data_point": "Talks stalled"
   }
 ]
